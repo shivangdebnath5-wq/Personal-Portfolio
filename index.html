@@ -1503,7 +1503,7 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
                     <span class="font-mono text-[11px] text-mute">Chapters</span>
                   </a>
                   <a href="#interests" class="p-3 rounded-xl surface-primary border border-subtle hover:border-lavender/50 transition-colors">
-                    <span class="font-display font-bold text-lg text-main block">3</span>
+                    <span class="font-display font-bold text-lg text-main block">8</span>
                     <span class="font-mono text-[11px] text-mute">Interests</span>
                   </a>
                 </div>
@@ -1970,177 +1970,200 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
     <div class="editorial-divider"></div>
 
     <!-- ==========================================================================
-         SECTION 5: MY INTERESTS — TECHNOLOGY, DESIGN & MUSIC (VARIED VISUALS)
+         SECTION 5: HOBBIES & INTERESTS CORNER — scrapbook board (edit hobbies inside the section)
          ========================================================================== -->
     <section id="interests" class="py-24 sm:py-32 px-4 sm:px-8 relative">
       <div class="pixel-deco pd-c" style="left:1%;bottom:6%;--s:.5;--flip:1;--dur:8s;--delay:.4s" aria-hidden="true"></div>
       <div class="chrome-deco cd-note" style="right:8%;bottom:10%;--cw:90;--dur:10s;--mv:chromeSway;--sdur:9s;--delay:.3s" aria-hidden="true"></div>
+      <style id="hobbies-corner-css">
+        /* Hobbies & Interests Corner. Colours come ONLY from the theme's --sn-* sticky-note tokens,
+           so every card follows the selected theme automatically. */
+        #interests{--hb-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .14 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        #interests .hb-board{list-style:none;margin:0;padding:.6rem 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem 1.4rem}
+        @media(min-width:640px){#interests .hb-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(min-width:1024px){
+          #interests .hb-board{grid-template-columns:repeat(4,minmax(0,1fr))}
+          #interests .hb-board>li:nth-child(4n+2){margin-top:1.6rem}
+          #interests .hb-board>li:nth-child(4n+3){margin-top:.5rem}
+          #interests .hb-board>li:nth-child(4n+4){margin-top:2.8rem}
+        }
+        #interests .hb-board>li:nth-child(1){--r:-1.3deg}#interests .hb-board>li:nth-child(2){--r:.9deg}
+        #interests .hb-board>li:nth-child(3){--r:-.6deg}#interests .hb-board>li:nth-child(4){--r:1.2deg}
+        #interests .hb-board>li:nth-child(5){--r:.7deg}#interests .hb-board>li:nth-child(6){--r:-1deg}
+        #interests .hb-board>li:nth-child(7){--r:1.1deg}#interests .hb-board>li:nth-child(8){--r:-.8deg}
+
+        #interests .hb{--hb-bg:var(--sn-paper);--hb-text:var(--sn-ink);--hb-stroke:rgb(var(--sn-ink-rgb) / .82);--hb-fill:rgb(var(--sn-accent-rgb) / .26);--hb-a:var(--sn-a);--hb-b:var(--sn-b);
+          position:relative;height:100%;display:flex;flex-direction:column;padding:1.5rem 1.3rem 1.3rem;border-radius:3px;color:var(--hb-text);
+          background-color:var(--hb-bg);background-image:var(--hb-grain);
+          box-shadow:0 1px 0 rgb(255 255 255 / .35) inset,0 14px 24px -16px rgb(var(--sn-shadow-rgb) / .85);
+          transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+        #interests .hb:hover{transform:rotate(0) translateY(-5px);box-shadow:0 1px 0 rgb(255 255 255 / .35) inset,0 22px 30px -16px rgb(var(--sn-shadow-rgb) / .9)}
+        /* paper types */
+        #interests .hb--paper{background-image:var(--hb-grain),repeating-linear-gradient(transparent 0 27px,rgb(var(--sn-accent-rgb) / .14) 27px 28px)}
+        #interests .hb--a{--hb-bg:var(--sn-a)}
+        #interests .hb--b{--hb-bg:var(--sn-b)}
+        #interests .hb--c{--hb-bg:var(--sn-c)}
+        #interests .hb--graph{--hb-bg:var(--sn-b);background-size:160px 160px,15px 15px,15px 15px;
+          background-image:var(--hb-grain),linear-gradient(90deg,rgb(var(--sn-accent-rgb) / .17) 1px,transparent 1px),linear-gradient(rgb(var(--sn-accent-rgb) / .17) 1px,transparent 1px);padding-left:2.2rem}
+        #interests .hb--graph::after{content:"";position:absolute;left:.55rem;top:.9rem;bottom:.9rem;width:.8rem;background:radial-gradient(circle,var(--sn-page) 0 3.5px,transparent 4.5px) 0 0/.8rem 1.5rem repeat-y}
+        #interests .hb--night{--hb-bg:rgb(var(--sn-ink-rgb));--hb-text:var(--sn-c);--hb-stroke:var(--sn-c);--hb-fill:rgb(var(--sn-a-rgb,255 255 255) / .0);--hb-a:var(--sn-a);--hb-b:var(--sn-b)}
+        #interests .hb--spiral{padding-top:2rem}
+        #interests .hb--spiral .hb-no{top:1.4rem}
+        #interests .hb--spiral::after{content:"";position:absolute;left:.7rem;right:.7rem;top:.55rem;height:.8rem;background:radial-gradient(circle,var(--sn-page) 0 3.5px,transparent 4.5px) 0 0/1.1rem .8rem repeat-x}
+        /* fixings: tape or pin */
+        #interests .hb--tape::before,#interests .hb--tape2::before{content:"";position:absolute;top:-10px;left:calc(50% - 32px);width:64px;height:20px;transform:rotate(-3deg);background:rgb(var(--sn-tape-rgb) / .78);box-shadow:0 1px 3px rgb(var(--sn-shadow-rgb) / .3)}
+        #interests .hb--tape2::before{background:rgb(var(--sn-tape2-rgb) / .78);transform:rotate(2.5deg)}
+        #interests .hb--pin::before{content:"";position:absolute;top:-7px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgb(255 255 255 / .55),transparent 45%),var(--sn-accent);box-shadow:0 3px 5px rgb(var(--sn-shadow-rgb) / .55)}
+        #interests .hb--night.hb--pin::before{background:radial-gradient(circle at 35% 30%,rgb(255 255 255 / .55),transparent 45%),var(--sn-a)}
+
+        #interests .hb-no{position:absolute;top:.7rem;right:.9rem;font:600 1.15rem 'Caveat','Segoe Script','Bradley Hand',cursive;opacity:.7}
+        #interests .hb-doodle{display:block;width:7.2rem;height:auto;margin:0 0 .7rem;overflow:visible;fill:none;stroke:var(--hb-stroke);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+        #interests .hb:hover .hb-doodle{transform:rotate(-4deg) scale(1.06)}
+        #interests .hb-doodle .fl{fill:var(--hb-fill)}
+        #interests .hb-doodle .fa{fill:var(--hb-a)}
+        #interests .hb-doodle .fb{fill:var(--hb-b)}
+        #interests .hb-doodle .fa2{fill:var(--sn-a-2)}
+        #interests .hb-doodle .fb2{fill:var(--sn-b-2)}
+        #interests .hb-doodle .fk{fill:var(--hb-stroke)}
+        #interests .hb-doodle .fac{fill:var(--sn-accent)}
+        #interests .hb-doodle .thick{stroke-width:5}
+        #interests .hb-doodle text{fill:var(--hb-stroke);stroke:none;font:700 15px 'JetBrains Mono',monospace}
+        #interests .hb-title{font:700 1.85rem/1.05 'Caveat','Segoe Script','Bradley Hand',cursive;letter-spacing:0;margin:0 0 .45rem;color:var(--hb-text)}
+        #interests .hb-desc{font-size:.9rem;line-height:1.65;margin:0;color:var(--hb-text);opacity:.88}
+        @media(max-width:639px){#interests .hb-doodle{width:6.4rem}}
+        @media(prefers-reduced-motion:reduce){#interests .hb,#interests .hb-doodle{transition:none}#interests .hb:hover .hb-doodle{transform:none}}
+      </style>
+
       <div class="max-w-7xl mx-auto">
-        
+
         <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
           <div>
-            <p class="font-mono text-xs accent-lavender-text mb-2">04 • My Interests</p>
+            <p class="font-mono text-xs accent-lavender-text mb-2">04 • Hobbies &amp; Interests</p>
             <h2 class="font-display font-bold text-3xl sm:text-5xl text-main tracking-tight">
-              What Inspires My Work.
+              My Interests Corner.
             </h2>
           </div>
-          <p class="text-sub text-sm sm:text-base max-w-lg" data-editable="interests-intro">
-            Outside of schoolwork, I spend most of my free time exploring technology, practicing interface design, and listening to music while I build.
+          <p class="text-sub text-sm sm:text-base max-w-lg" data-editable="interests-corner-intro">
+            A few pages from my creative journal: the things I enjoy exploring in my free time.
           </p>
         </div>
 
-        <!-- 3-Pillar Rich Interactive Layout (Technology, Design, Music) -->
-        <div class="space-y-8">
-          
-          <!-- Pillar 1 & 2 Side-by-Side (Technology & UI/UX Design) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            <!-- PILLAR 1: TECHNOLOGY (6 Cols) -->
-            <article class="lg:col-span-6 surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle hover:border-lavender/40 transition-all">
-              <div>
-                <div class="flex items-center justify-between mb-6">
-                  <span class="px-3 py-1 rounded-full text-xs font-mono bg-royalViolet/60 text-softSilver border border-lavender/30">
-                    01 • Technology
-                  </span>
-                  <span class="font-mono text-xs text-mute">Web &amp; Software</span>
-                </div>
+        <!-- ======================================================================
+             HOW TO EDIT: each hobby is one <li class="hb ...">. Change the title and
+             the one-line description in place. To add one, copy a whole <li>.
+             Card looks: hb--paper (ruled) · hb--a / hb--b / hb--c (sticky colours)
+             · hb--graph · hb--night. Fixings: hb--tape · hb--tape2 · hb--pin · hb--spiral.
+             All colours come from the theme, nothing to change per theme.
+             ====================================================================== -->
+        <ul class="hb-board">
 
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-main mb-3" data-editable="int-tech-title">
-                  Exploring How the Web Works
-                </h3>
-                <p class="text-sub text-sm sm:text-base leading-relaxed mb-6" data-editable="int-tech-desc">
-                  I enjoy learning how modern browsers, code editors, and web tools work together. Whenever I see an interesting feature on a website, I like inspecting how it was built and trying to write my own clean version using HTML, CSS, and JavaScript.
-                </p>
+          <!-- 1. Reading -->
+          <li class="hb hb--paper hb--tape">
+            <span class="hb-no" aria-hidden="true">no. 1</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <path class="fl" d="M60 16C48 10 30 10 16 15V60C30 55 48 55 60 61C72 55 90 55 104 60V15C90 10 72 10 60 16Z"/>
+              <path d="M60 16V61M26 26C34 24 42 24 50 26M26 34C34 32 42 32 50 34M26 42C34 40 42 40 50 42M70 26C78 24 86 24 94 26M70 34C78 32 86 32 94 34"/>
+              <path class="fac" d="M86 10V36L91 31L96 36V10Z"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-1-title">Reading Books</h3>
+            <p class="hb-desc" data-editable="hobby-1-desc">Enjoying books, discovering new ideas and learning through reading.</p>
+          </li>
 
-                <!-- Interactive Visual: Tech Stack Explorer Box -->
-                <div class="surface-primary rounded-xl p-5 border border-subtle mb-6">
-                  <div class="flex items-center justify-between text-xs font-mono text-mute mb-3">
-                    <span>Click a topic to see why I enjoy it:</span>
-                    <span class="accent-lavender-text" id="tech-topic-badge">Frontend Code</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2 mb-4">
-                    <button type="button" data-tech-tab="html" class="tech-tab-btn btn-royal px-3 py-1.5 rounded-lg text-xs font-mono">HTML5 &amp; Structure</button>
-                    <button type="button" data-tech-tab="css" class="tech-tab-btn btn-outline px-3 py-1.5 rounded-lg text-xs font-mono">CSS3 &amp; Layouts</button>
-                    <button type="button" data-tech-tab="js" class="tech-tab-btn btn-outline px-3 py-1.5 rounded-lg text-xs font-mono">JavaScript Logic</button>
-                    <button type="button" data-tech-tab="tools" class="tech-tab-btn btn-outline px-3 py-1.5 rounded-lg text-xs font-mono">Creative Coding</button>
-                  </div>
-                  <p id="tech-tab-description" class="text-xs sm:text-sm text-sub leading-relaxed min-h-[3rem]">
-                    Building clean page structures that work smoothly on both laptops and phones without unnecessary clutter.
-                  </p>
-                </div>
-              </div>
+          <!-- 2. Sketching -->
+          <li class="hb hb--c hb--spiral">
+            <span class="hb-no" aria-hidden="true">no. 2</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <circle cx="24" cy="24" r="9"/><path d="M24 8V12M24 36V40M8 24H12M36 24H40M13 13L16 16M35 13L32 16"/>
+              <path d="M8 58C20 48 30 64 46 54"/>
+              <g transform="rotate(-35 84 44)"><rect class="fa" x="60" y="38" width="48" height="12" rx="1.5"/><path d="M60 38L46 44L60 50ZM68 38V50"/><path class="fk" d="M46 44L50 42.5V45.5Z"/></g>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-2-title">Sketching &amp; Drawing</h3>
+            <p class="hb-desc" data-editable="hobby-2-desc">Exploring pencil sketches, drawing and expressing ideas through art.</p>
+          </li>
 
-              <div class="pt-4 border-t border-subtle">
-                <p class="font-serif italic text-base text-sub" data-editable="int-tech-note">
-                  "Technology is exciting because anyone with a laptop and curiosity can build something useful from scratch."
-                </p>
-              </div>
-            </article>
+          <!-- 3. Digital piano -->
+          <li class="hb hb--a hb--pin">
+            <span class="hb-no" aria-hidden="true">no. 3</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <path d="M84 22V5M102 19V2M84 5L102 2"/><ellipse class="fk" cx="79.5" cy="22" rx="5" ry="3.6" transform="rotate(-18 79.5 22)"/><ellipse class="fk" cx="97.5" cy="19" rx="5" ry="3.6" transform="rotate(-18 97.5 19)"/>
+              <rect x="8" y="30" width="98" height="34" rx="2" class="fl"/>
+              <path d="M22 30V64M36 30V64M50 30V64M64 30V64M78 30V64M92 30V64"/>
+              <path class="fk" d="M18 30H26V52H18ZM32 30H40V52H32ZM60 30H68V52H60ZM74 30H82V52H74ZM88 30H96V52H88Z"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-3-title">Playing Digital Piano</h3>
+            <p class="hb-desc" data-editable="hobby-3-desc">Practising on a digital piano and exploring music.</p>
+          </li>
 
-            <!-- PILLAR 2: DESIGN (6 Cols) -->
-            <article class="lg:col-span-6 surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle hover:border-lavender/40 transition-all">
-              <div>
-                <div class="flex items-center justify-between mb-6">
-                  <span class="px-3 py-1 rounded-full text-xs font-mono bg-royalViolet/60 text-softSilver border border-lavender/30">
-                    02 • Design
-                  </span>
-                  <span class="font-mono text-xs text-mute">UI/UX &amp; Visual Style</span>
-                </div>
+          <!-- 4. Creative design -->
+          <li class="hb hb--b hb--tape2">
+            <span class="hb-no" aria-hidden="true">no. 4</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <g transform="rotate(-38 29 62)"><rect class="fa" x="22" y="16" width="14" height="46" rx="2"/></g>
+              <g transform="rotate(-13 29 62)"><rect class="fb2" x="22" y="16" width="14" height="46" rx="2"/></g>
+              <g transform="rotate(12 29 62)"><rect class="fac" x="22" y="16" width="14" height="46" rx="2"/></g>
+              <g transform="rotate(37 29 62)"><rect class="fa2" x="22" y="16" width="14" height="46" rx="2"/></g>
+              <path d="M70 54C78 14 102 14 110 44"/><path d="M70 54L78 26M110 44L102 24" stroke-dasharray="2 3" stroke-width="1.5"/>
+              <circle cx="78" cy="26" r="2.4" class="fk"/><circle cx="102" cy="24" r="2.4" class="fk"/>
+              <rect x="67" y="51" width="6" height="6" class="fl"/><rect x="107" y="41" width="6" height="6" class="fl"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-4-title">Creative Design</h3>
+            <p class="hb-desc" data-editable="hobby-4-desc">Experimenting with visual styles, layouts, typography and creative compositions.</p>
+          </li>
 
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-main mb-3" data-editable="int-design-title">
-                  Interface Design &amp; Typography
-                </h3>
-                <p class="text-sub text-sm sm:text-base leading-relaxed mb-6" data-editable="int-design-desc">
-                  Good design makes software feel welcoming and easy to understand. I love experimenting with dark-mode color palettes, pairing expressive serif headings with clean sans-serif text, and organizing layouts so nothing feels confusing.
-                </p>
+          <!-- 5. Astronomy -->
+          <li class="hb hb--night hb--pin">
+            <span class="hb-no" aria-hidden="true">no. 5</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <path class="fa" d="M40 8A28 28 0 1 0 40 64A36 36 0 0 1 40 8Z"/>
+              <path d="M78 6V22M70 14H86M108 26V36M103 31H113"/>
+              <circle cx="64" cy="40" r="1.6" class="fk"/><circle cx="112" cy="8" r="1.6" class="fk"/><circle cx="94" cy="36" r="1.6" class="fk"/>
+              <g transform="rotate(-22 92 52)"><rect class="fl" x="74" y="47" width="34" height="9" rx="2" style="fill:rgb(255 255 255 / .12)"/><path d="M74 47V56M104 47V56"/></g>
+              <path d="M90 58L82 68M90 58L98 68M90 58V68"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-5-title">Astronomy &amp; Space</h3>
+            <p class="hb-desc" data-editable="hobby-5-desc">Exploring the Moon, planets, space and interesting astronomical discoveries.</p>
+          </li>
 
-                <!-- Interactive Visual: Violet Obsidian Swatch & Typography Inspector -->
-                <div class="surface-primary rounded-xl p-5 border border-subtle mb-6">
-                  <div class="flex items-center justify-between text-xs font-mono text-mute mb-3">
-                    <span>My "Violet Obsidian" Palette (Click to inspect):</span>
-                    <span id="swatch-readout" class="accent-lavender-text">#08080D • Obsidian</span>
-                  </div>
-                  <div class="grid grid-cols-5 gap-2.5 mb-4">
-                    <button type="button" data-swatch="#08080D • Obsidian Background" class="h-10 rounded-lg bg-[#08080D] border border-white/20 hover:scale-105 transition-transform" title="#08080D"></button>
-                    <button type="button" data-swatch="#171321 • Dark Violet Cards" class="h-10 rounded-lg bg-[#171321] border border-white/20 hover:scale-105 transition-transform" title="#171321"></button>
-                    <button type="button" data-swatch="#352052 • Royal Violet Accent" class="h-10 rounded-lg bg-[#352052] border border-white/25 hover:scale-105 transition-transform" title="#352052"></button>
-                    <button type="button" data-swatch="#B9A0E8 • Soft Lavender Highlight" class="h-10 rounded-lg bg-[#B9A0E8] border border-white/20 hover:scale-105 transition-transform" title="#B9A0E8"></button>
-                    <button type="button" data-swatch="#E8E4F0 • Soft Silver Text" class="h-10 rounded-lg bg-[#E8E4F0] border border-white/20 hover:scale-105 transition-transform" title="#E8E4F0"></button>
-                  </div>
-                  <div class="flex items-baseline justify-between pt-2 border-t border-subtle">
-                    <span class="font-serif italic text-lg text-main">Cormorant Garamond</span>
-                    <span class="font-display font-bold text-sm text-sub">Syne</span>
-                    <span class="font-sans text-xs text-mute">Plus Jakarta Sans</span>
-                  </div>
-                </div>
-              </div>
+          <!-- 6. Programming -->
+          <li class="hb hb--graph hb--tape">
+            <span class="hb-no" aria-hidden="true">no. 6</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <rect class="fl" x="14" y="6" width="90" height="58" rx="4" style="fill:rgb(255 255 255 / .35)"/>
+              <path d="M14 6V64" stroke-width="1"/>
+              <text x="26" y="28">&lt;/&gt;</text>
+              <path d="M28 38H70M38 46H86M28 54H56"/>
+              <rect class="fac" x="62" y="51" width="6" height="6" stroke="none"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-6-title">Programming</h3>
+            <p class="hb-desc" data-editable="hobby-6-desc">Experimenting with C++, Python and small coding projects.</p>
+          </li>
 
-              <div class="pt-4 border-t border-subtle">
-                <p class="font-serif italic text-base text-sub" data-editable="int-design-note">
-                  "When colors, spacing, and fonts work together calmly, using a website feels effortless."
-                </p>
-              </div>
-            </article>
+          <!-- 7. Research -->
+          <li class="hb hb--c hb--tape2">
+            <span class="hb-no" aria-hidden="true">no. 7</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <rect class="fl" x="10" y="6" width="46" height="46" rx="2"/>
+              <path d="M18 16H48M18 24H48M18 32H38M18 40H44"/>
+              <circle class="fb" cx="70" cy="34" r="17" style="fill-opacity:.6"/>
+              <path class="thick" d="M82 46L100 64"/>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-7-title">Research &amp; Exploration</h3>
+            <p class="hb-desc" data-editable="hobby-7-desc">Researching interesting topics, discovering new ideas and learning beyond school.</p>
+          </li>
 
-          </div>
+          <!-- 8. Digital creativity -->
+          <li class="hb hb--paper hb--pin">
+            <span class="hb-no" aria-hidden="true">no. 8</span>
+            <svg class="hb-doodle" viewBox="0 0 120 70" aria-hidden="true">
+              <rect class="fl" x="10" y="8" width="74" height="50" rx="5"/>
+              <circle class="fa" cx="32" cy="32" r="9"/><path class="fb" d="M50 48L62 24L74 48Z"/>
+              <g transform="rotate(32 102 36)"><rect class="fl" x="98" y="12" width="8" height="42" rx="2"/><path d="M98 54L102 64L106 54"/></g>
+            </svg>
+            <h3 class="hb-title" data-editable="hobby-8-title">Digital Creativity</h3>
+            <p class="hb-desc" data-editable="hobby-8-desc">Experimenting with digital tools, creative projects and different forms of visual expression.</p>
+          </li>
 
-          <!-- PILLAR 3: MUSIC & SOUNDTRACKS (Full-Width Feature Card) -->
-          <article class="surface-secondary rounded-2xl p-6 sm:p-9 border border-subtle hover:border-lavender/40 transition-all">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div class="lg:col-span-7">
-                <div class="flex items-center gap-3 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-mono bg-royalViolet/60 text-softSilver border border-lavender/30">
-                    03 • Music &amp; Soundtracks
-                  </span>
-                  <span class="font-mono text-xs text-mute">Focus &amp; Atmosphere</span>
-                </div>
-
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-main mb-3" data-editable="int-music-title">
-                  Instrumental Scores &amp; Coding Playlists
-                </h3>
-                <p class="text-sub text-sm sm:text-base leading-relaxed mb-4" data-editable="int-music-desc">
-                  Music is a huge part of how I focus when I'm writing code or sketching new interface layouts. I especially enjoy ambient electronic tracks, synthwave, and instrumental film soundtracks because they help set a calm, steady rhythm for long building sessions.
-                </p>
-                <p class="font-serif italic text-base text-sub" data-editable="int-music-note">
-                  "A good soundtrack turns an ordinary afternoon of debugging code into a relaxing creative session."
-                </p>
-              </div>
-
-              <!-- Interactive Visual Soundwave Visualizer Box (No Audio Required) -->
-              <div class="lg:col-span-5 surface-primary rounded-xl p-6 border border-subtle flex flex-col justify-between">
-                <div class="flex items-center justify-between text-xs font-mono text-mute mb-4">
-                  <span>Visual Equalizer</span>
-                  <button id="toggle-wave-btn" type="button" class="px-2.5 py-1 rounded bg-royalViolet/70 text-onPrimary hover:bg-royalViolet transition-colors">
-                    Animate Wave
-                  </button>
-                </div>
-
-                <!-- Animated Bars -->
-                <div id="music-wave-bars" class="h-24 flex items-end justify-between gap-1.5 px-2">
-                  <span class="w-full bg-royalViolet rounded-t h-8 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender/60 rounded-t h-14 transition-all duration-300"></span>
-                  <span class="w-full bg-royalViolet rounded-t h-20 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender rounded-t h-12 transition-all duration-300"></span>
-                  <span class="w-full bg-royalViolet rounded-t h-16 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender/80 rounded-t h-24 transition-all duration-300"></span>
-                  <span class="w-full bg-royalViolet rounded-t h-10 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender/60 rounded-t h-18 transition-all duration-300"></span>
-                  <span class="w-full bg-royalViolet rounded-t h-14 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender rounded-t h-20 transition-all duration-300"></span>
-                  <span class="w-full bg-royalViolet rounded-t h-9 transition-all duration-300"></span>
-                  <span class="w-full bg-lavender/50 rounded-t h-12 transition-all duration-300"></span>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-[11px] font-mono text-mute">
-                  <span data-editable="int-music-genres">Favorites: Synthwave • Ambient • Film Scores</span>
-                </div>
-              </div>
-
-            </div>
-          </article>
-
-        </div>
+        </ul>
 
       </div>
     </section>
@@ -3984,7 +4007,7 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
             { label: 'Go to About Me', action: () => { location.hash = '#about'; } },
             { label: 'Go to My Journey', action: () => { location.hash = '#journey'; } },
             { label: 'Go to My Projects', action: () => { location.hash = '#projects'; } },
-            { label: 'Go to My Interests (Technology, Design & Music)', action: () => { location.hash = '#interests'; } },
+            { label: 'Go to My Interests (Hobbies & Interests Corner)', action: () => { location.hash = '#interests'; } },
             { label: 'Go to My Favourite Reads', action: () => { location.hash = '#reads'; } },
             { label: 'Go to My SWOT', action: () => { location.hash = '#swot'; } },
             { label: "Go to What I'm Learning", action: () => { location.hash = '#learning'; } },
