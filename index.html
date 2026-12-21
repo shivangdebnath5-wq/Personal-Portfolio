@@ -1599,14 +1599,114 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
     <div class="editorial-divider"></div>
 
     <!-- ==========================================================================
-         SECTION 3: MY JOURNEY — VISUAL CHRONOLOGICAL TIMELINE (NO ACCORDIONS)
+         SECTION 3: MY JOURNEY — SCHOOL JOURNAL (main) + PROGRAMMING NOTES (side)
+
+         HOW TO EDIT (all plain HTML, no JavaScript needed):
+         1. SCHOOL: every grade is one <li class="jr-item"> below. Each card has
+            five fields. Anything shown as a dashed box is a PLACEHOLDER
+            (<dd class="jr-ph">). To write your own text: replace the [bracketed]
+            text AND delete  class="jr-ph"  so the dashed box disappears.
+            A field you don't want can simply be deleted (the whole <div class="jr-field">).
+         2. PROGRAMMING: the separate list further down (<ul class="jr-prog-list">)
+            is independent of the grades. Edit, add or delete <li class="jr-note"> items freely.
+         3. OPTIONAL: to attach a programming note to a specific grade (only if you're
+            sure of it), paste this just before the closing </li> of that grade:
+              <aside class="jr-note jr-note--inline">
+                <h4>Title</h4><p>What happened.</p>
+              </aside>
          ========================================================================== -->
     <section id="journey" class="py-24 sm:py-32 px-4 sm:px-8 relative overflow-hidden">
-      <div class="chrome-deco cd-chrome" style="left:2%;top:8%;--cw:64;--dur:10s;--sdur:75s;--dir:reverse;--delay:1.4s" aria-hidden="true"></div>
+      <style id="journey-journal-css">
+        #journey{
+          --jr-ink:#2B2535; --jr-paper:#F1E9D2; --jr-warm:#FAF6EA; --jr-sticky:#F5E28A; --jr-lav:#DCD2F1;
+          --jr-line:rgba(185,160,232,.38);
+          --jr-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .14 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          --jr-hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+        }
+        #journey .jr-head{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2.5rem}
+        @media(min-width:768px){#journey .jr-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+        #journey .jr-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-bottom:3.2rem;font:500 .72rem 'JetBrains Mono',monospace;color:var(--text-secondary)}
+        #journey .jr-legend span{display:inline-flex;align-items:center;gap:.5rem}
+        #journey .jr-key{width:1.35rem;height:.95rem;border-radius:2px;box-shadow:0 2px 4px -2px rgba(0,0,0,.7)}
+        #journey .jr-key--school{background:var(--jr-paper) repeating-linear-gradient(transparent 0 4px,rgba(91,74,143,.35) 4px 5px)}
+        #journey .jr-key--prog{background:var(--jr-lav) linear-gradient(90deg,rgba(91,74,143,.35) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(rgba(91,74,143,.35) 1px,transparent 1px) 0 0/5px 5px}
+
+        #journey .jr-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:3.5rem;max-width:68rem;margin:0 auto}
+        @media(min-width:1024px){#journey .jr-layout{grid-template-columns:minmax(0,1fr) 18.5rem;gap:3rem;align-items:start}}
+
+        /* ---------- SCHOOL (primary) ---------- */
+        #journey .jr-list{list-style:none;position:relative;margin:0;padding:0}
+        #journey .jr-list::before{content:"";position:absolute;left:2.1rem;top:1rem;bottom:2.6rem;border-left:2px dashed var(--jr-line)}
+        #journey .jr-item{position:relative;display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:1.1rem;margin-bottom:2.8rem;align-items:start}
+        #journey .jr-badge{position:relative;z-index:2;justify-self:center;width:3.6rem;height:3.6rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+          background:var(--jr-sticky);color:var(--jr-ink);border:1.5px solid rgba(43,37,53,.5);box-shadow:0 6px 12px -6px rgba(0,0,0,.7);transform:rotate(-6deg);font-family:var(--jr-hand)}
+        #journey .jr-item:nth-child(even) .jr-badge{background:var(--jr-lav);transform:rotate(5deg)}
+        #journey .jr-badge small{font-size:.95rem;font-weight:600}
+        #journey .jr-badge b{font-size:1.9rem;font-weight:700}
+        #journey .jr-page{position:relative;padding:1.9rem 1.6rem 1.5rem;border-radius:3px;color:var(--jr-ink);
+          background-color:var(--jr-paper);
+          background-image:var(--jr-grain),repeating-linear-gradient(transparent 0 27px,rgba(91,74,143,.13) 27px 28px);
+          box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgba(0,0,0,.85);
+          transform:rotate(-.4deg);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+        #journey .jr-item:nth-child(even) .jr-page{background-color:var(--jr-warm);transform:rotate(.5deg)}
+        #journey .jr-page:hover{transform:rotate(0) translateY(-2px)}
+        #journey .jr-page::before{content:"";position:absolute;top:-10px;left:1.6rem;width:64px;height:20px;background:rgba(245,226,138,.78);box-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-3deg)}
+        #journey .jr-item--now .jr-page::before{display:none}
+        #journey .jr-clip{position:absolute;top:-16px;right:1.6rem;width:22px;height:54px;pointer-events:none}
+        #journey .jr-school{font:600 1.15rem var(--jr-hand);color:#5B4A8F;margin:0 0 .1rem}
+        #journey .jr-page h3{font:700 1.85rem/1.1 var(--jr-hand);letter-spacing:0;color:var(--jr-ink);margin:0 0 .7rem}
+        #journey .jr-summary{font-size:.95rem;line-height:1.7;color:rgba(43,37,53,.85);margin:0 0 1.1rem}
+        #journey .jr-fields{margin:0;display:grid;gap:.9rem;padding-top:1rem;border-top:1.5px dashed rgba(43,37,53,.2)}
+        #journey .jr-field dt{font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5B4A8F;margin:0 0 .3rem}
+        #journey .jr-field dd{margin:0;font-size:.92rem;line-height:1.65;color:rgba(43,37,53,.88)}
+        /* placeholders: visibly "not written yet" */
+        #journey .jr-ph{font-style:italic;color:rgba(43,37,53,.55)!important;border:1.5px dashed rgba(43,37,53,.28);border-radius:3px;padding:.5rem .7rem;background:rgba(255,255,255,.35)}
+        #journey .jr-now{display:inline-block;margin-top:1rem;font:700 1.15rem var(--jr-hand);color:var(--jr-ink);border:1.5px dashed rgba(43,37,53,.45);border-radius:999px;padding:0 .8rem;transform:rotate(-2deg)}
+        #journey .jr-end{display:flex;justify-content:center;padding-left:0;margin-top:-.6rem}
+        #journey .jr-end svg{width:9.5rem;height:auto;opacity:.9;transform:rotate(-8deg)}
+
+        /* ---------- PROGRAMMING (secondary: smaller, graph-paper notes) ---------- */
+        #journey .jr-prog{position:relative;padding-left:1.1rem;border-left:2px dotted var(--jr-line)}
+        @media(min-width:1024px){#journey .jr-prog{position:sticky;top:6.5rem}}
+        #journey .jr-prog-tag{font:500 .7rem 'JetBrains Mono',monospace;color:var(--accent-lavender);margin:0 0 .2rem}
+        #journey .jr-prog h3{font:700 1.5rem/1.1 var(--jr-hand);letter-spacing:0;color:var(--text-primary);margin:0 0 .25rem}
+        #journey .jr-prog-sub{font-size:.78rem;color:var(--text-muted);margin:0 0 1rem}
+        #journey .jr-prog-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+        #journey .jr-note{position:relative;padding:.7rem .85rem .75rem;border-radius:2px;color:var(--jr-ink);
+          background-color:var(--jr-lav);
+          background-image:var(--jr-grain),linear-gradient(90deg,rgba(91,74,143,.16) 1px,transparent 1px),linear-gradient(rgba(91,74,143,.16) 1px,transparent 1px);
+          background-size:160px 160px,14px 14px,14px 14px;
+          box-shadow:0 8px 14px -10px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+        #journey .jr-prog-list li:nth-child(odd){transform:rotate(.5deg)}
+        #journey .jr-prog-list li:nth-child(even){transform:rotate(-.5deg)}
+        #journey .jr-prog-list li:hover{transform:rotate(0) translateY(-2px)}
+        #journey .jr-note h4{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.02em;color:#3b2d63;margin:0 0 .3rem}
+        #journey .jr-note p{font-size:.8rem;line-height:1.55;margin:0;color:rgba(43,37,53,.85)}
+        #journey .jr-note .jr-ph{padding:.35rem .55rem;font-size:.78rem}
+        #journey .jr-note--inline{margin-top:1rem;max-width:20rem;margin-left:auto}
+
+        /* ---------- gentle reveal (only when JS is on) ---------- */
+        .jr-js #journey .jr-item{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .6s cubic-bezier(.16,1,.3,1)}
+        .jr-js #journey .jr-item.in{opacity:1;translate:0 0}
+
+        @media(max-width:480px){
+          #journey .jr-list::before{left:1.5rem}
+          #journey .jr-item{grid-template-columns:3rem minmax(0,1fr);gap:.7rem}
+          #journey .jr-badge{width:3rem;height:3rem}#journey .jr-badge small{font-size:.8rem}#journey .jr-badge b{font-size:1.5rem}
+          #journey .jr-page{padding:1.7rem 1.05rem 1.2rem}
+          #journey .jr-page,#journey .jr-item:nth-child(even) .jr-page{transform:none}
+          #journey .jr-page h3{font-size:1.65rem}
+        }
+        @media(prefers-reduced-motion:reduce){
+          .jr-js #journey .jr-item{opacity:1;translate:none;transition:none}
+          #journey .jr-page,#journey .jr-note{transition:none}
+        }
+      </style>
+
       <div class="max-w-7xl mx-auto">
-        
+
         <!-- Section Heading -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="jr-head">
           <div>
             <p class="font-mono text-xs accent-lavender-text mb-2">02 • My Journey</p>
             <h2 class="font-display font-bold text-3xl sm:text-5xl text-main tracking-tight">
@@ -1614,162 +1714,144 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
             </h2>
           </div>
           <p class="text-sub text-sm sm:text-base max-w-md" data-editable="journey-intro">
-            A visual timeline of how my interest in computers grew into building websites and designing my own projects.
+            My school years at 21K School, with my programming journey growing alongside them.
           </p>
         </div>
 
-        <!-- Quick Chapter Jump Pills -->
-        <div id="timeline-jump-bar" class="flex flex-wrap items-center gap-2 mb-16">
-          <!-- Populated dynamically from timelineData -->
+        <div class="jr-legend" aria-label="Legend">
+          <span><i class="jr-key jr-key--school"></i> School years</span>
+          <span><i class="jr-key jr-key--prog"></i> Programming notes</span>
         </div>
 
-        <!-- Open Visual Vertical Timeline Container -->
-        <div id="timeline-wrapper" class="relative py-4">
-          <!-- Vertical Track & Scroll-Driven Royal Violet Progress Line -->
-          <div class="timeline-track" aria-hidden="true">
-            <div id="timeline-progress-bar" class="timeline-progress"></div>
-          </div>
+        <div class="jr-layout">
 
-          <!-- Timeline Chapters Container (All open and visible at a glance) -->
-          <div id="timeline-list" class="space-y-12 sm:space-y-16 relative z-10">
-            <!-- Populated by JS -->
-          </div>
+          <!-- ======================= SCHOOL JOURNEY (main) ======================= -->
+          <ol class="jr-list" aria-label="School journey, Grades 7 to 11">
+
+            <!-- GRADE 7 -->
+            <li class="jr-item" id="grade-7">
+              <div class="jr-badge" aria-hidden="true"><small>Grade</small><b>7</b></div>
+              <article class="jr-page">
+                <p class="jr-school">21K School</p>
+                <h3>Grade 7 — The Beginning</h3>
+                <p class="jr-summary">I started studying at 21K School in Grade 7...</p>
+                <dl class="jr-fields">
+                  <div class="jr-field"><dt>Memorable moments</dt><dd class="jr-ph">[Write here: what the first days at 21K School were like, and any moment from this year you want to remember.]</dd></div>
+                  <div class="jr-field"><dt>Academics &amp; learning</dt><dd class="jr-ph">[Write here: how studying felt this year and what you learned.]</dd></div>
+                  <div class="jr-field"><dt>Favourite subjects &amp; interests</dt><dd class="jr-ph">[Write here: the subjects and interests you enjoyed most.]</dd></div>
+                  <div class="jr-field"><dt>Growth &amp; challenges</dt><dd class="jr-ph">[Write here: something that was difficult and what you took from it.]</dd></div>
+                  <div class="jr-field"><dt>Achievements &amp; milestones</dt><dd class="jr-ph">[Write here: results, awards or firsts, only what really happened.]</dd></div>
+                </dl>
+              </article>
+            </li>
+
+            <!-- GRADE 8 -->
+            <li class="jr-item" id="grade-8">
+              <div class="jr-badge" aria-hidden="true"><small>Grade</small><b>8</b></div>
+              <article class="jr-page">
+                <p class="jr-school">21K School</p>
+                <h3>Grade 8 — Settling In</h3>
+                <p class="jr-summary">I continued my studies at 21K School in Grade 8. Things felt more familiar by then, and school was becoming a normal part of my routine. It was a fairly casual year, with the usual mix of studies, learning and everyday experiences.</p>
+                <dl class="jr-fields">
+                  <div class="jr-field"><dt>Memorable moments</dt><dd class="jr-ph">[Write here: memories from this year.]</dd></div>
+                  <div class="jr-field"><dt>Academics &amp; learning</dt><dd class="jr-ph">[Write here: what changed in how you studied or learned.]</dd></div>
+                  <div class="jr-field"><dt>Favourite subjects &amp; interests</dt><dd class="jr-ph">[Write here: subjects you liked, and whether that was changing.]</dd></div>
+                  <div class="jr-field"><dt>Growth &amp; challenges</dt><dd class="jr-ph">[Write here: challenges and what you learned from them.]</dd></div>
+                  <div class="jr-field"><dt>Achievements &amp; milestones</dt><dd class="jr-ph">[Write here: achievements or milestones, if any.]</dd></div>
+                </dl>
+              </article>
+            </li>
+
+            <!-- GRADE 9 -->
+            <li class="jr-item" id="grade-9">
+              <div class="jr-badge" aria-hidden="true"><small>Grade</small><b>9</b></div>
+              <article class="jr-page">
+                <p class="jr-school">21K School</p>
+                <h3>Grade 9 — Exploring New Interests</h3>
+                <p class="jr-summary">I continued my studies at 21K School in Grade 9. It was another year of learning, getting familiar with different subjects and exploring new interests while keeping up with my studies.</p>
+                <dl class="jr-fields">
+                  <div class="jr-field"><dt>Memorable moments</dt><dd class="jr-ph">[Write here: memories from this year.]</dd></div>
+                  <div class="jr-field"><dt>Academics &amp; learning</dt><dd class="jr-ph">[Write here: what you learned and how studying changed.]</dd></div>
+                  <div class="jr-field"><dt>Favourite subjects &amp; interests</dt><dd class="jr-ph">[Write here: the new interests you explored this year.]</dd></div>
+                  <div class="jr-field"><dt>Growth &amp; challenges</dt><dd class="jr-ph">[Write here: challenges and how you handled them.]</dd></div>
+                  <div class="jr-field"><dt>Achievements &amp; milestones</dt><dd class="jr-ph">[Write here: achievements or milestones, if any.]</dd></div>
+                </dl>
+              </article>
+            </li>
+
+            <!-- GRADE 10 -->
+            <li class="jr-item" id="grade-10">
+              <div class="jr-badge" aria-hidden="true"><small>Grade</small><b>10</b></div>
+              <article class="jr-page">
+                <p class="jr-school">21K School</p>
+                <h3>Grade 10 — A Year of Growth</h3>
+                <p class="jr-summary">Grade 10 brought a new academic experience, with more focus on my subjects and studies. It was a year of learning, working through challenges and gradually becoming more familiar with my academic interests.</p>
+                <dl class="jr-fields">
+                  <div class="jr-field"><dt>Memorable moments</dt><dd class="jr-ph">[Write here: memories from this year.]</dd></div>
+                  <div class="jr-field"><dt>Academics &amp; learning</dt><dd class="jr-ph">[Write here: how the academic focus changed this year.]</dd></div>
+                  <div class="jr-field"><dt>Favourite subjects &amp; interests</dt><dd class="jr-ph">[Write here: which subjects stood out for you.]</dd></div>
+                  <div class="jr-field"><dt>Growth &amp; challenges</dt><dd class="jr-ph">[Write here: the challenges you worked through.]</dd></div>
+                  <div class="jr-field"><dt>Achievements &amp; milestones</dt><dd class="jr-ph">[Write here: achievements or milestones, if any.]</dd></div>
+                </dl>
+              </article>
+            </li>
+
+            <!-- GRADE 11 (current) -->
+            <li class="jr-item jr-item--now" id="grade-11">
+              <div class="jr-badge" aria-hidden="true"><small>Grade</small><b>11</b></div>
+              <article class="jr-page">
+                <svg class="jr-clip" viewBox="0 0 22 54" fill="none" stroke="#8a8399" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 18V8a4 4 0 0 1 8 0v34a7 7 0 0 1-14 0V12"/></svg>
+                <p class="jr-school">21K School</p>
+                <h3>Grade 11 — Where I Am Now</h3>
+                <p class="jr-summary">I am currently studying in Grade 11 at 21K School, focusing on subjects like Physics, Chemistry, Mathematics and Computer Science. I am also exploring programming, creative projects and other areas of interest.</p>
+                <dl class="jr-fields">
+                  <div class="jr-field"><dt>Memorable moments</dt><dd class="jr-ph">[Write here: moments from this year so far.]</dd></div>
+                  <div class="jr-field"><dt>Academics &amp; learning</dt><dd class="jr-ph">[Write here: what studying Physics, Chemistry, Maths and Computer Science is like for you.]</dd></div>
+                  <div class="jr-field"><dt>Favourite subjects &amp; interests</dt><dd class="jr-ph">[Write here: which subjects you enjoy most right now.]</dd></div>
+                  <div class="jr-field"><dt>Growth &amp; challenges</dt><dd class="jr-ph">[Write here: what you are working through at the moment.]</dd></div>
+                  <div class="jr-field"><dt>Achievements &amp; milestones</dt><dd class="jr-ph">[Write here: achievements or milestones so far, if any.]</dd></div>
+                </dl>
+                <span class="jr-now">current year</span>
+              </article>
+            </li>
+
+            <!-- end of thread: pencil + eraser -->
+            <li class="jr-end" aria-hidden="true" style="list-style:none">
+              <svg viewBox="0 0 190 30" fill="none">
+                <rect x="4" y="7" width="22" height="16" rx="3" fill="#D8A3A3"/><rect x="26" y="7" width="9" height="16" fill="#A9A3B8"/>
+                <rect x="35" y="7" width="100" height="16" fill="#E3C56A"/><rect x="35" y="13" width="100" height="2" fill="#B8963C" opacity=".6"/>
+                <path d="M135 7 L168 15 L135 23Z" fill="#E8D3A8"/><path d="M160 12.3 L168 15 L160 17.7Z" fill="#2B2535"/>
+              </svg>
+            </li>
+          </ol>
+
+          <!-- ================== PROGRAMMING NOTES (secondary) ================== -->
+          <aside class="jr-prog" aria-labelledby="jr-prog-title">
+            <p class="jr-prog-tag">// on the side</p>
+            <h3 id="jr-prog-title">Programming notes</h3>
+            <p class="jr-prog-sub">Alongside school, not tied to a grade.</p>
+            <ul class="jr-prog-list">
+              <li class="jr-note"><h4>Programming fundamentals</h4><p class="jr-ph">[Write here: when and how you started, what you learned first.]</p></li>
+              <li class="jr-note"><h4>Exploring C++</h4><p class="jr-ph">[Write here: what you tried and learned in C++.]</p></li>
+              <li class="jr-note"><h4>Exploring Python</h4><p class="jr-ph">[Write here: what you tried and learned in Python.]</p></li>
+              <li class="jr-note"><h4>CS concepts &amp; research</h4><p class="jr-ph">[Write here: topics you read about or researched.]</p></li>
+              <li class="jr-note"><h4>Experiments &amp; small projects</h4><p class="jr-ph">[Write here: small things you built or tested.]</p></li>
+              <li class="jr-note"><h4>Progress over time</h4><p class="jr-ph">[Write here: how your skills and understanding have changed.]</p></li>
+            </ul>
+          </aside>
+
         </div>
-
       </div>
+      <script>
+        (function(){
+          var items=document.querySelectorAll('#journey .jr-item');
+          if(!items.length||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+          document.documentElement.classList.add('jr-js');
+          var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+          items.forEach(function(i){io.observe(i)});
+        })();
+      </script>
     </section>
-
-    <div class="editorial-divider"></div>
-
-    <!-- ==========================================================================
-         SECTION: MY SCHOOL JOURNEY — scrapbook timeline, Grades 7–11 at 21K School
-         HOW TO EDIT: change the text inside each <h3> and <p> below. To add a grade,
-         copy one whole <li class="sj-item">…</li> block and paste it in order.
-         ========================================================================== -->
-    <style id="school-journey-css">
-      #school-journey{--sj-line:rgba(185,160,232,.38)}
-      #school-journey .sj-head{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:3.5rem}
-      @media(min-width:768px){#school-journey .sj-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
-      #school-journey .sj-list{list-style:none;position:relative;max-width:52rem;margin:0 auto;padding:0}
-      /* the connecting thread */
-      #school-journey .sj-list::before{content:"";position:absolute;left:2.1rem;top:1rem;bottom:1rem;border-left:2px dashed var(--sj-line)}
-      #school-journey .sj-item{position:relative;display:grid;grid-template-columns:4.2rem 1fr;gap:1.1rem;margin-bottom:2.6rem;align-items:start}
-      #school-journey .sj-item:last-child{margin-bottom:0}
-      /* grade stamp on the thread */
-      #school-journey .sj-badge{position:relative;z-index:2;justify-self:center;width:3.6rem;height:3.6rem;border-radius:50%;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
-        background:var(--sticky);color:var(--ink);border:1.5px solid rgba(43,37,53,.5);box-shadow:0 6px 12px -6px rgba(0,0,0,.7);
-        transform:rotate(-6deg);font-family:var(--hand)}
-      #school-journey .sj-item:nth-child(even) .sj-badge{background:var(--lav-paper);transform:rotate(5deg)}
-      #school-journey .sj-badge small{font-size:.95rem;font-weight:600;letter-spacing:.02em}
-      #school-journey .sj-badge b{font-size:1.9rem;font-weight:700}
-      /* paper card */
-      #school-journey .sj-card{position:relative;padding:1.7rem 1.4rem 1.4rem;border-radius:3px;color:var(--ink);
-        background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 27px,rgba(91,74,143,.15) 27px 28px);
-        box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgba(0,0,0,.85);
-        transform:rotate(-.5deg);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,opacity .6s,translate .6s}
-      #school-journey .sj-item:nth-child(even) .sj-card{background-color:var(--warm);transform:rotate(.6deg)}
-      #school-journey .sj-card:hover{transform:rotate(0) translateY(-3px)}
-      /* strip of tape */
-      #school-journey .sj-card::before{content:"";position:absolute;top:-10px;left:1.6rem;width:64px;height:20px;
-        background:rgba(245,226,138,.78);box-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-3deg)}
-      #school-journey .sj-school{font-family:var(--hand);font-size:1.2rem;font-weight:600;color:#5B4A8F;margin-bottom:.15rem}
-      #school-journey .sj-card h3{font-family:var(--hand);font-weight:700;font-size:1.85rem;line-height:1.1;letter-spacing:0;color:var(--ink);margin-bottom:.6rem}
-      #school-journey .sj-card p.sj-text{font-family:var(--hand);font-weight:500;font-size:1.45rem;line-height:28px;letter-spacing:.01em;color:#2B2535}
-      #school-journey .sj-card h3{text-decoration:underline wavy rgba(91,74,143,.45);text-decoration-thickness:1.5px;text-underline-offset:6px}
-      #school-journey .sj-now{display:inline-block;margin-top:.9rem;font:700 1.15rem var(--hand);color:var(--ink);
-        border:1.5px dashed rgba(43,37,53,.45);border-radius:999px;padding:0 .8rem;transform:rotate(-2deg)}
-      /* gentle reveal (only when JS is on) */
-      .sj-js #school-journey .sj-item{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .6s cubic-bezier(.16,1,.3,1)}
-      .sj-js #school-journey .sj-item.in{opacity:1;translate:0 0}
-      @media(max-width:480px){
-        #school-journey .sj-list::before{left:1.5rem}
-        #school-journey .sj-item{grid-template-columns:3rem 1fr;gap:.7rem}
-        #school-journey .sj-badge{width:3rem;height:3rem}#school-journey .sj-badge small{font-size:.8rem}#school-journey .sj-badge b{font-size:1.5rem}
-        #school-journey .sj-card{padding:1.6rem 1.05rem 1.2rem}#school-journey .sj-card p.sj-text{font-size:1.35rem}
-        #school-journey .sj-card:nth-child(n),#school-journey .sj-item:nth-child(n) .sj-card{transform:none}
-      }
-      @media(prefers-reduced-motion:reduce){
-        .sj-js #school-journey .sj-item{opacity:1;translate:none;transition:none}
-        #school-journey .sj-card{transition:none}
-      }
-    </style>
-    <section id="school-journey" class="py-24 sm:py-32 px-4 sm:px-8 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto">
-
-        <div class="sj-head">
-          <div>
-            <p class="font-mono text-xs accent-lavender-text mb-2">02b • My School Journey</p>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl text-main tracking-tight">Pages From School.</h2>
-          </div>
-          <p class="text-sub text-sm sm:text-base max-w-md">Five years at 21K School, one page at a time.</p>
-        </div>
-
-        <ol class="sj-list">
-
-          <!-- GRADE 7 -->
-          <li class="sj-item">
-            <div class="sj-badge" aria-hidden="true"><small>Grade</small><b>7</b></div>
-            <article class="sj-card">
-              <p class="sj-school">21K School</p>
-              <h3>Grade 7 — The Beginning</h3>
-              <p class="sj-text">I started studying at 21K School in Grade 7...</p>
-            </article>
-          </li>
-
-          <!-- GRADE 8 -->
-          <li class="sj-item">
-            <div class="sj-badge" aria-hidden="true"><small>Grade</small><b>8</b></div>
-            <article class="sj-card">
-              <p class="sj-school">21K School</p>
-              <h3>Grade 8 — Settling In</h3>
-              <p class="sj-text">I continued my studies at 21K School in Grade 8. Things felt more familiar by then, and school was becoming a normal part of my routine. It was a fairly casual year, with the usual mix of studies, learning and everyday experiences.</p>
-            </article>
-          </li>
-
-          <!-- GRADE 9 -->
-          <li class="sj-item">
-            <div class="sj-badge" aria-hidden="true"><small>Grade</small><b>9</b></div>
-            <article class="sj-card">
-              <p class="sj-school">21K School</p>
-              <h3>Grade 9 — Exploring New Interests</h3>
-              <p class="sj-text">I continued my studies at 21K School in Grade 9. It was another year of learning, getting familiar with different subjects and exploring new interests while keeping up with my studies.</p>
-            </article>
-          </li>
-
-          <!-- GRADE 10 -->
-          <li class="sj-item">
-            <div class="sj-badge" aria-hidden="true"><small>Grade</small><b>10</b></div>
-            <article class="sj-card">
-              <p class="sj-school">21K School</p>
-              <h3>Grade 10 — A Year of Growth</h3>
-              <p class="sj-text">Grade 10 brought a new academic experience, with more focus on my subjects and studies. It was a year of learning, working through challenges and gradually becoming more familiar with my academic interests.</p>
-            </article>
-          </li>
-
-          <!-- GRADE 11 (current) -->
-          <li class="sj-item">
-            <div class="sj-badge" aria-hidden="true"><small>Grade</small><b>11</b></div>
-            <article class="sj-card">
-              <p class="sj-school">21K School</p>
-              <h3>Grade 11 — Where I Am Now</h3>
-              <p class="sj-text">I am currently studying in Grade 11 at 21K School, focusing on subjects like Physics, Chemistry, Mathematics and Computer Science. I am also exploring programming, creative projects and other areas of interest.</p>
-              <span class="sj-now">now</span>
-            </article>
-          </li>
-
-        </ol>
-      </div>
-    </section>
-    <script>
-      (function(){
-        var items=document.querySelectorAll('#school-journey .sj-item');
-        if(!items.length||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        document.documentElement.classList.add('sj-js');
-        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
-        items.forEach(function(i){io.observe(i)});
-      })();
-    </script>
 
     <div class="editorial-divider"></div>
 
