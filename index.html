@@ -557,7 +557,7 @@
 /* =================================================================
    DIGITAL STUDY JOURNAL LAYER: paper, tape, notes, handwriting
    ================================================================= */
-:root{--paper:#F1E9D2;--paper-2:#E8DFC4;--sticky:#F5E28A;--lav-paper:#DCD2F1;--warm:#FAF6EA;--ink:#2B2535;--hand:'Caveat','Segoe Script','Bradley Hand',cursive}
+:root{--sn-a:#F5E28A;--sn-a-2:#F0D86C;--sn-b:#DCD2F1;--sn-b-2:#CFC3EA;--sn-c:#FAF6EA;--sn-paper:#F1E9D2;--sn-paper-2:#E8DFC4;--sn-ink:#2B2535;--sn-ink-rgb:43 37 53;--sn-accent:#5B4A8F;--sn-accent-rgb:91 74 143;--sn-tape-rgb:245 226 138;--sn-tape2-rgb:185 160 232;--sn-shadow-rgb:0 0 0;--sn-page:#08080D;--paper:var(--sn-paper);--paper-2:var(--sn-paper-2);--sticky:var(--sn-a);--lav-paper:var(--sn-b);--warm:var(--sn-c);--ink:var(--sn-ink);--hand:'Caveat','Segoe Script','Bradley Hand',cursive}
 .ambient-orb,#hero-canvas,.noise-overlay{display:none!important}
 .name-glow{text-shadow:none!important;animation:none!important}
 .pixel-deco::before,.chrome-deco::before{display:none!important}
@@ -565,33 +565,33 @@
 .editorial-divider{height:0!important;background:none!important;border:0;border-top:1.5px dashed rgba(241,240,245,.12);max-width:72rem;margin:0 auto}
 /* paper surfaces: local variables recolour every text utility inside */
 .hero-page,#timeline-list article,.project-card,#about .surface-secondary,#interests article.surface-secondary,#learning .surface-secondary,.swot-card{
-  --text-primary:var(--ink);--text-secondary:rgba(43,37,53,.8);--text-muted:rgba(43,37,53,.56);--accent-lavender:#5B4A8F;--border-muted:rgba(43,37,53,.15);--border-highlight:rgba(43,37,53,.32);--bg-secondary:var(--paper);--bg-primary:var(--paper-2);--tk-lav:91 74 143;
+  --text-primary:var(--ink);--text-secondary:rgb(var(--sn-ink-rgb) / .8);--text-muted:rgb(var(--sn-ink-rgb) / .56);--accent-lavender:var(--sn-accent);--border-muted:rgb(var(--sn-ink-rgb) / .15);--border-highlight:rgb(var(--sn-ink-rgb) / .32);--bg-secondary:var(--paper);--bg-primary:var(--paper-2);--tk-lav:var(--sn-accent-rgb);
   position:relative;color:var(--ink);background-color:var(--paper);border:0;
-  background-image:repeating-linear-gradient(transparent 0 27px,rgba(91,74,143,.15) 27px 28px);
-  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgba(0,0,0,.85);
+  background-image:repeating-linear-gradient(transparent 0 27px,rgb(var(--sn-accent-rgb) / .15) 27px 28px);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgb(var(--sn-shadow-rgb) / .85);
   transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
-.hero-page .surface-primary,#about .surface-primary,#interests .surface-primary,.hero-page .bg-gradient-to-br{background-color:rgba(255,255,255,.45)!important;background-image:none!important;border-color:rgba(43,37,53,.14)!important}
-.hero-page span.rounded-full,#timeline-list .bg-royalViolet\/60{border-color:rgba(43,37,53,.3)}
-#timeline-list .bg-royalViolet\/60{background:none!important;color:var(--ink)!important;border:1.5px dashed rgba(43,37,53,.4)!important;transform:rotate(2deg)}
-.hero-page .btn-outline,#about .btn-outline,#interests .btn-outline,.project-card .btn-outline{border-color:rgba(43,37,53,.3)}
+.hero-page .surface-primary,#about .surface-primary,#interests .surface-primary,.hero-page .bg-gradient-to-br{background-color:rgba(255,255,255,.45)!important;background-image:none!important;border-color:rgb(var(--sn-ink-rgb) / .14)!important}
+.hero-page span.rounded-full,#timeline-list .bg-royalViolet\/60{border-color:rgb(var(--sn-ink-rgb) / .3)}
+#timeline-list .bg-royalViolet\/60{background:none!important;color:var(--ink)!important;border:1.5px dashed rgb(var(--sn-ink-rgb) / .4)!important;transform:rotate(2deg)}
+.hero-page .btn-outline,#about .btn-outline,#interests .btn-outline,.project-card .btn-outline{border-color:rgb(var(--sn-ink-rgb) / .3)}
 /* sticky variants */
-.hero-page .space-y-4>div:first-child,#about article.border-t-2:nth-child(odd),.swot-s,.swot-t{--paper:var(--sticky);--paper-2:#F0D86C;background-image:none!important;background-color:var(--sticky)!important}
-#about article.border-t-2:nth-child(even),.swot-w,#interests article:nth-of-type(2){--paper:var(--lav-paper);--paper-2:#CFC3EA;background-color:var(--lav-paper)!important}
+.hero-page .space-y-4>div:first-child,#about article.border-t-2:nth-child(odd),.swot-s,.swot-t{--paper:var(--sticky);--paper-2:var(--sn-a-2);background-image:none!important;background-color:var(--sticky)!important}
+#about article.border-t-2:nth-child(even),.swot-w,#interests article:nth-of-type(2){--paper:var(--lav-paper);--paper-2:var(--sn-b-2);background-color:var(--lav-paper)!important}
 .swot-o{--paper:var(--warm);background-color:var(--warm)!important}
-.hero-page .space-y-4>div:first-child{transform:rotate(-1.6deg);box-shadow:0 10px 16px -12px rgba(0,0,0,.6);font-family:var(--hand)}
+.hero-page .space-y-4>div:first-child{transform:rotate(-1.6deg);box-shadow:0 10px 16px -12px rgb(var(--sn-shadow-rgb) / .6);font-family:var(--hand)}
 .hero-page .space-y-4>div:first-child p{font-family:var(--hand);font-size:1.15em}
 .hero-page .space-y-4>div:first-child>p.font-display{font-family:var(--hand);font-size:1.45rem;line-height:1.1;font-weight:700}
 /* tape */
-#timeline-list article::before,.hero-page::before,#interests article.surface-secondary::before,.swot-card::before{content:"";position:absolute;z-index:3;top:-11px;left:calc(50% - 44px);width:88px;height:24px;transform:rotate(-3deg);background:rgba(245,226,138,.78);box-shadow:0 1px 3px rgba(0,0,0,.25);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,100% 100%,97% 80%,100% 60%,97% 40%,100% 20%,97% 0)}
-#interests article:nth-of-type(2)::before{background:rgba(185,160,232,.7);transform:rotate(2.5deg)}
-.hero-page::before{left:auto;right:36px;transform:rotate(4deg);background:rgba(185,160,232,.72)}
+#timeline-list article::before,.hero-page::before,#interests article.surface-secondary::before,.swot-card::before{content:"";position:absolute;z-index:3;top:-11px;left:calc(50% - 44px);width:88px;height:24px;transform:rotate(-3deg);background:rgb(var(--sn-tape-rgb) / .78);box-shadow:0 1px 3px rgb(var(--sn-shadow-rgb) / .25);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,100% 100%,97% 80%,100% 60%,97% 40%,100% 20%,97% 0)}
+#interests article:nth-of-type(2)::before{background:rgb(var(--sn-tape2-rgb) / .7);transform:rotate(2.5deg)}
+.hero-page::before{left:auto;right:36px;transform:rotate(4deg);background:rgb(var(--sn-tape2-rgb) / .72)}
 .swot-card::before{left:calc(50% - 30px);width:60px;height:20px;top:-9px;background:rgba(255,255,255,.4)}
 /* hero page extras */
 .hero-page::after{content:"";position:absolute;right:-26px;bottom:26px;width:124px;height:18px;transform:rotate(-26deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Crect x='0' y='3' width='16' height='12' rx='2' fill='%23E8A0A8'/%3E%3Crect x='16' y='3' width='6' height='12' fill='%23B8B8C8'/%3E%3Crect x='22' y='3' width='70' height='12' fill='%23F2C94C'/%3E%3Cpath d='M92 3L118 9L92 15Z' fill='%23E8D5B0'/%3E%3Cpath d='M110 7L118 9L110 11Z' fill='%232B2535'/%3E%3C/svg%3E") no-repeat center/contain}
 .hero-page>div:first-of-type span.font-mono{font-family:var(--hand);font-size:1.1rem}
 .hero-page>div:first-of-type span.rounded-full{display:none}
-.polaroid{position:absolute;z-index:4;top:-58px;right:-8px;margin:0;width:104px;padding:8px 8px 4px;background:#FBF8EE;box-shadow:0 10px 20px -10px rgba(0,0,0,.8);transform:rotate(5deg);transition:transform .35s}
-.polaroid::before{content:"";position:absolute;top:-9px;left:30px;width:44px;height:18px;background:rgba(245,226,138,.8);transform:rotate(-4deg)}
+.polaroid{position:absolute;z-index:4;top:-58px;right:-8px;margin:0;width:104px;padding:8px 8px 4px;background:var(--sn-c);box-shadow:0 10px 20px -10px rgb(var(--sn-shadow-rgb) / .8);transform:rotate(5deg);transition:transform .35s}
+.polaroid::before{content:"";position:absolute;top:-9px;left:30px;width:44px;height:18px;background:rgb(var(--sn-tape-rgb) / .8);transform:rotate(-4deg)}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .polaroid figcaption{font:600 1.05rem var(--hand);color:var(--ink);text-align:center;padding-top:2px}
 .polaroid:hover{transform:rotate(2deg) translateY(-3px)}
@@ -604,20 +604,20 @@ h1.hero-title::after{content:"";display:block;height:10px;width:min(72%,420px);m
 section[id] p.font-mono.accent-lavender-text.mb-2{font:600 1.45rem var(--hand);letter-spacing:0;transform:rotate(-1.5deg);transform-origin:left;display:inline-block}
 /* journey: dated notes */
 #timeline-list article{padding-top:1.6rem;clip-path:polygon(-12px -30px,calc(100% + 12px) -30px,calc(100% + 12px) 100%,100.00% calc(100% - 0px),95.83% calc(100% - 6px),91.67% calc(100% - 0px),87.50% calc(100% - 6px),83.33% calc(100% - 0px),79.17% calc(100% - 6px),75.00% calc(100% - 0px),70.83% calc(100% - 6px),66.67% calc(100% - 0px),62.50% calc(100% - 6px),58.33% calc(100% - 0px),54.17% calc(100% - 6px),50.00% calc(100% - 0px),45.83% calc(100% - 6px),41.67% calc(100% - 0px),37.50% calc(100% - 6px),33.33% calc(100% - 0px),29.17% calc(100% - 6px),25.00% calc(100% - 0px),20.83% calc(100% - 6px),16.67% calc(100% - 0px),12.50% calc(100% - 6px),8.33% calc(100% - 0px),4.17% calc(100% - 6px),0.00% calc(100% - 0px));padding-bottom:1.9rem}
-.timeline-item>div:not(.milestone-dot){filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))}
+.timeline-item>div:not(.milestone-dot){filter:drop-shadow(0 12px 12px rgb(var(--sn-shadow-rgb) / .45))}
 #timeline-list .timeline-item:nth-child(odd) article{transform:rotate(-.7deg)}
 #timeline-list .timeline-item:nth-child(even) article{transform:rotate(.8deg);--paper:var(--warm);background-color:var(--warm)}
 #timeline-list article:hover{transform:rotate(0) translateY(-3px)!important}
 #timeline-list article span[data-ch-edit$=":era"]{font:700 1.35rem var(--hand);letter-spacing:0}
 #timeline-list h3{font-family:var(--hand)!important;font-weight:700!important;letter-spacing:0}
-.milestone-dot{background:var(--sticky)!important;border-color:rgba(43,37,53,.5)!important}.milestone-dot span{background:var(--ink)!important}
+.milestone-dot{background:var(--sticky)!important;border-color:rgb(var(--sn-ink-rgb) / .5)!important}.milestone-dot span{background:var(--ink)!important}
 /* projects: notebook pages */
 .project-card{border-radius:6px!important;overflow:visible}
 .project-card:nth-child(odd){transform:rotate(-.4deg)}.project-card:nth-child(even){transform:rotate(.5deg)}
 .project-card:hover{transform:rotate(0) translateY(-3px)}
 .project-card::after{content:"";position:absolute;z-index:5;top:-16px;right:26px;width:20px;height:50px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 56'%3E%3Cpath d='M7 20v24a6 6 0 0 0 12 0V12a9 9 0 0 0-18 0v28' fill='none' stroke='%238C8CA6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
 .project-card .bg-obsidian{position:relative}
-.project-card .bg-obsidian::before,.project-card .bg-obsidian::after{content:"";position:absolute;z-index:6;width:68px;height:20px;background:rgba(245,226,138,.78);box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+.project-card .bg-obsidian::before,.project-card .bg-obsidian::after{content:"";position:absolute;z-index:6;width:68px;height:20px;background:rgb(var(--sn-tape-rgb) / .78);box-shadow:0 1px 3px rgb(var(--sn-shadow-rgb) / .3);pointer-events:none}
 .project-card .bg-obsidian::before{top:10px;left:-16px;transform:rotate(-38deg)}.project-card .bg-obsidian::after{bottom:10px;right:-16px;transform:rotate(-38deg)}
 .project-card h3{letter-spacing:-.01em}
 .project-card .accent-lavender-text{font-family:var(--hand);font-size:1.25em}
@@ -629,12 +629,12 @@ section[id] p.font-mono.accent-lavender-text.mb-2{font:600 1.45rem var(--hand);l
 /* swot sticky notes */
 .swot-card{border-radius:2px!important;transform:rotate(-1deg);color:var(--ink)}
 .swot-card:nth-of-type(even){transform:rotate(1.2deg)}
-.swot-card *{color:inherit}.swot-card .swot-icon{background:rgba(43,37,53,.08)!important;border:0!important}.swot-card .swot-letter{opacity:.1}
+.swot-card *{color:inherit}.swot-card .swot-icon{background:rgb(var(--sn-ink-rgb) / .08)!important;border:0!important}.swot-card .swot-letter{opacity:.1}
 .swot-title{font-family:var(--hand)!important;font-size:1.7rem!important;letter-spacing:0}
 .swot-card:hover{transform:rotate(0) translateY(-3px)}
 /* learning: small notebook with binding */
 #learning .surface-secondary{padding-left:3.2rem!important;border-radius:3px!important;clip-path:polygon(-12px -30px,calc(100% + 12px) -30px,calc(100% + 12px) 100%,100.00% calc(100% - 0px),95.83% calc(100% - 6px),91.67% calc(100% - 0px),87.50% calc(100% - 6px),83.33% calc(100% - 0px),79.17% calc(100% - 6px),75.00% calc(100% - 0px),70.83% calc(100% - 6px),66.67% calc(100% - 0px),62.50% calc(100% - 6px),58.33% calc(100% - 0px),54.17% calc(100% - 6px),50.00% calc(100% - 0px),45.83% calc(100% - 6px),41.67% calc(100% - 0px),37.50% calc(100% - 6px),33.33% calc(100% - 0px),29.17% calc(100% - 6px),25.00% calc(100% - 0px),20.83% calc(100% - 6px),16.67% calc(100% - 0px),12.50% calc(100% - 6px),8.33% calc(100% - 0px),4.17% calc(100% - 6px),0.00% calc(100% - 0px));padding-bottom:2rem!important}
-#learning .surface-secondary::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:16px;background:radial-gradient(circle,#171321 0 5px,transparent 6px) 0 0/16px 30px repeat-y}
+#learning .surface-secondary::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:16px;background:radial-gradient(circle,var(--sn-page) 0 5px,transparent 6px) 0 0/16px 30px repeat-y}
 #learning .grid>div:nth-child(odd){transform:rotate(-.4deg)}#learning .grid>div:nth-child(even){transform:rotate(.5deg)}
 #learning h3{font-family:var(--hand)!important;font-weight:700!important;font-size:1.75rem!important;letter-spacing:0}
 body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:auto}
@@ -756,9 +756,72 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
     } catch (e) {}
   }
 
+
+  /* ---- sticky-note / paper tokens (one set per theme; every theme gets them, built-in or not) ----
+     CSS uses only the --sn-* variables, so switching data-theme restyles all notes instantly.
+     To hand-tune a theme, add an entry to STICKY_OVERRIDE. */
+  var STICKY_OVERRIDE = {
+    obsidian: { a: '#F5E28A', a2: '#F0D86C', b: '#DCD2F1', b2: '#CFC3EA', c: '#FAF6EA', paper: '#F1E9D2', paper2: '#E8DFC4', ink: '#2B2535', accent: '#5B4A8F', tape: '#F5E28A', tape2: '#B9A0E8', shadow: '#000000' }
+  };
+  function toHsl(c) {
+    var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function fromHsl(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    var k = function (n) { return (n + h / 30) % 12; }, aa = s * Math.min(l, 1 - l);
+    var f = function (n) { return l - aa * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return [f(0) * 255, f(8) * 255, f(4) * 255];
+  }
+  function stickyTokens(t) {
+    var bg = rgb(t.colors[0]), sc = rgb(t.colors[3]), light = isLightTheme(t), o = STICKY_OVERRIDE[t.id], P;
+    if (o) {
+      P = { a: rgb(o.a), a2: rgb(o.a2), b: rgb(o.b), b2: rgb(o.b2), c: rgb(o.c), paper: rgb(o.paper), paper2: rgb(o.paper2), ink: rgb(o.ink), accent: rgb(o.accent), tape: rgb(o.tape), tape2: rgb(o.tape2), shadow: rgb(o.shadow) };
+    } else {
+      var hs = toHsl(sc), h = hs[0], neutral = hs[1] < 0.08, s = neutral ? 0 : hs[1], hB = h + 48;
+      var sA = neutral ? 0 : (light ? 0.58 : Math.min(0.5, s * 0.55 + 0.1));
+      var sP = neutral ? 0 : (light ? 0.34 : Math.min(0.3, s * 0.35 + 0.08));
+      var L = light ? { a: .86, a2: .80, b: .89, b2: .83, c: .96, p: .93, p2: .88 } : { a: .80, a2: .74, b: .83, b2: .77, c: .91, p: .86, p2: .80 };
+      P = {
+        a: fromHsl(h, sA, L.a), a2: fromHsl(h, sA, L.a2),
+        b: fromHsl(hB, sA * 0.9, L.b), b2: fromHsl(hB, sA * 0.9, L.b2),
+        c: fromHsl(h, sP * 0.6, L.c), paper: fromHsl(h, sP, L.p), paper2: fromHsl(h, sP, L.p2),
+        ink: fromHsl(h, neutral ? 0 : 0.28, 0.09),
+        tape: fromHsl(h, neutral ? 0 : 0.7, 0.74), tape2: fromHsl(hB, neutral ? 0 : 0.5, 0.72),
+        shadow: light ? fromHsl(h, neutral ? 0 : 0.35, 0.18) : [0, 0, 0]
+      };
+      /* accent text for small labels on paper: darken until AA on every note background */
+      var ac = fromHsl(h, neutral ? 0 : 0.42, 0.34), bgs = [P.a, P.a2, P.b, P.b2, P.c, P.paper, P.paper2];
+      P.accent = towardUntil(ac, [0, 0, 0], bgs, 5.5);
+    }
+    var v = {
+      '--sn-a': hex(P.a), '--sn-a-2': hex(P.a2), '--sn-b': hex(P.b), '--sn-b-2': hex(P.b2), '--sn-c': hex(P.c),
+      '--sn-paper': hex(P.paper), '--sn-paper-2': hex(P.paper2), '--sn-ink': hex(P.ink), '--sn-ink-rgb': triple(P.ink),
+      '--sn-accent': hex(P.accent), '--sn-accent-rgb': triple(P.accent),
+      '--sn-tape-rgb': triple(P.tape), '--sn-tape2-rgb': triple(P.tape2), '--sn-shadow-rgb': triple(P.shadow), '--sn-page': hex(bg)
+    };
+    return v;
+  }
+  function stickyCSS(t) {
+    var v = stickyTokens(t), s = 'html[data-theme="' + t.id + '"]{';
+    Object.keys(v).forEach(function (k) { s += k + ':' + v[k] + ';'; });
+    return s + '}';
+  }
+  if (typeof document !== 'undefined') {
+    var sn = document.createElement('style');
+    sn.id = 'theme-sticky-css';
+    sn.textContent = THEMES.map(stickyCSS).join('\n');
+    document.head.appendChild(sn);
+  }
+
   function get(id) { return THEMES.filter(function (t) { return t.id === id; })[0] || THEMES[0]; }
   window.PortfolioThemes = {
-    list: THEMES, categories: CATEGORIES, get: get, derive: derive, buildCSS: buildCSS, ratio: ratio, rgb: rgb,
+    list: THEMES, categories: CATEGORIES, get: get, derive: derive, buildCSS: buildCSS, sticky: stickyTokens, ratio: ratio, rgb: rgb,
     isLight: function (id) { return isLightTheme(get(id)); },
     themeColor: function (id) { return get(id).colors[0]; }
   };
@@ -1424,9 +1487,9 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
               <!-- Mini Interactive Preview Switcher inside Hero Card -->
               <div class="space-y-4">
                 <div class="p-4 rounded-xl surface-primary border border-subtle">
-                  <span class="font-mono text-[11px] accent-lavender-text block mb-1">Currently working on</span>
-                  <p class="font-display font-bold text-base text-main" data-editable="hero-card-proj">Nexora Chat &amp; Web Interfaces</p>
-                  <p class="text-xs text-sub mt-1" data-editable="hero-card-proj-sub">Designing clean layouts, custom themes, and smooth web interactions.</p>
+                  <span class="font-mono text-[11px] accent-lavender-text block mb-1">Currently Exploring</span>
+                  <p class="font-display font-bold text-base text-main" data-editable="hero-card-explore">C++ &amp; Python</p>
+                  <p class="text-xs text-sub mt-1" data-editable="hero-card-explore-sub">Learning programming fundamentals, researching Computer Science concepts and experimenting with small coding projects.</p>
                 </div>
 
                 <!-- 3 Pillars Mini Visual -->
@@ -1553,7 +1616,7 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
                   I'm Shivang Debnath. What started as simple curiosity about how websites and apps are made quickly turned into one of my favorite things to do. Instead of just copying templates, I enjoy coming up with my own project ideas and figuring out how to build them step by step.
                 </p>
                 <p data-editable="about-b1-body2">
-                  Whether I'm designing a chat platform like Nexora Chat, sketching an illustrated Virtual Supermarket, or thinking about how a civic road-reporting app like Raasta could work in India, I love combining clean code with thoughtful design.
+                  Whether I've designed a chat platform like Nexora Chat, sketched an illustrated Virtual Supermarket, or thought about how a civic road-reporting app like Raasta could work in India, I love combining clean code with thoughtful design.
                 </p>
               </div>
             </article>
@@ -1618,8 +1681,8 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
     <section id="journey" class="py-24 sm:py-32 px-4 sm:px-8 relative overflow-hidden">
       <style id="journey-journal-css">
         #journey{
-          --jr-ink:#2B2535; --jr-paper:#F1E9D2; --jr-warm:#FAF6EA; --jr-sticky:#F5E28A; --jr-lav:#DCD2F1;
-          --jr-line:rgba(185,160,232,.38);
+          --jr-ink:var(--sn-ink); --jr-paper:var(--sn-paper); --jr-warm:var(--sn-c); --jr-sticky:var(--sn-a); --jr-lav:var(--sn-b);
+          --jr-line:rgb(var(--sn-tape2-rgb) / .38);
           --jr-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .14 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
           --jr-hand:'Caveat','Segoe Script','Bradley Hand',cursive;
         }
@@ -1627,9 +1690,9 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
         @media(min-width:768px){#journey .jr-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
         #journey .jr-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-bottom:3.2rem;font:500 .72rem 'JetBrains Mono',monospace;color:var(--text-secondary)}
         #journey .jr-legend span{display:inline-flex;align-items:center;gap:.5rem}
-        #journey .jr-key{width:1.35rem;height:.95rem;border-radius:2px;box-shadow:0 2px 4px -2px rgba(0,0,0,.7)}
-        #journey .jr-key--school{background:var(--jr-paper) repeating-linear-gradient(transparent 0 4px,rgba(91,74,143,.35) 4px 5px)}
-        #journey .jr-key--prog{background:var(--jr-lav) linear-gradient(90deg,rgba(91,74,143,.35) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(rgba(91,74,143,.35) 1px,transparent 1px) 0 0/5px 5px}
+        #journey .jr-key{width:1.35rem;height:.95rem;border-radius:2px;box-shadow:0 2px 4px -2px rgb(var(--sn-shadow-rgb) / .7)}
+        #journey .jr-key--school{background:var(--jr-paper) repeating-linear-gradient(transparent 0 4px,rgb(var(--sn-accent-rgb) / .35) 4px 5px)}
+        #journey .jr-key--prog{background:var(--jr-lav) linear-gradient(90deg,rgb(var(--sn-accent-rgb) / .35) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(rgb(var(--sn-accent-rgb) / .35) 1px,transparent 1px) 0 0/5px 5px}
 
         #journey .jr-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:3.5rem;max-width:68rem;margin:0 auto}
         @media(min-width:1024px){#journey .jr-layout{grid-template-columns:minmax(0,1fr) 18.5rem;gap:3rem;align-items:start}}
@@ -1639,29 +1702,29 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
         #journey .jr-list::before{content:"";position:absolute;left:2.1rem;top:1rem;bottom:2.6rem;border-left:2px dashed var(--jr-line)}
         #journey .jr-item{position:relative;display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:1.1rem;margin-bottom:2.8rem;align-items:start}
         #journey .jr-badge{position:relative;z-index:2;justify-self:center;width:3.6rem;height:3.6rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
-          background:var(--jr-sticky);color:var(--jr-ink);border:1.5px solid rgba(43,37,53,.5);box-shadow:0 6px 12px -6px rgba(0,0,0,.7);transform:rotate(-6deg);font-family:var(--jr-hand)}
+          background:var(--jr-sticky);color:var(--jr-ink);border:1.5px solid rgb(var(--sn-ink-rgb) / .5);box-shadow:0 6px 12px -6px rgb(var(--sn-shadow-rgb) / .7);transform:rotate(-6deg);font-family:var(--jr-hand)}
         #journey .jr-item:nth-child(even) .jr-badge{background:var(--jr-lav);transform:rotate(5deg)}
         #journey .jr-badge small{font-size:.95rem;font-weight:600}
         #journey .jr-badge b{font-size:1.9rem;font-weight:700}
         #journey .jr-page{position:relative;padding:1.9rem 1.6rem 1.5rem;border-radius:3px;color:var(--jr-ink);
           background-color:var(--jr-paper);
-          background-image:var(--jr-grain),repeating-linear-gradient(transparent 0 27px,rgba(91,74,143,.13) 27px 28px);
-          box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgba(0,0,0,.85);
+          background-image:var(--jr-grain),repeating-linear-gradient(transparent 0 27px,rgb(var(--sn-accent-rgb) / .13) 27px 28px);
+          box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -18px rgb(var(--sn-shadow-rgb) / .85);
           transform:rotate(-.4deg);transition:transform .35s cubic-bezier(.16,1,.3,1)}
         #journey .jr-item:nth-child(even) .jr-page{background-color:var(--jr-warm);transform:rotate(.5deg)}
         #journey .jr-page:hover{transform:rotate(0) translateY(-2px)}
-        #journey .jr-page::before{content:"";position:absolute;top:-10px;left:1.6rem;width:64px;height:20px;background:rgba(245,226,138,.78);box-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-3deg)}
+        #journey .jr-page::before{content:"";position:absolute;top:-10px;left:1.6rem;width:64px;height:20px;background:rgb(var(--sn-tape-rgb) / .78);box-shadow:0 1px 3px rgb(var(--sn-shadow-rgb) / .3);transform:rotate(-3deg)}
         #journey .jr-item--now .jr-page::before{display:none}
         #journey .jr-clip{position:absolute;top:-16px;right:1.6rem;width:22px;height:54px;pointer-events:none}
-        #journey .jr-school{font:600 1.15rem var(--jr-hand);color:#5B4A8F;margin:0 0 .1rem}
+        #journey .jr-school{font:600 1.15rem var(--jr-hand);color:var(--sn-accent);margin:0 0 .1rem}
         #journey .jr-page h3{font:700 1.85rem/1.1 var(--jr-hand);letter-spacing:0;color:var(--jr-ink);margin:0 0 .7rem}
-        #journey .jr-summary{font-size:.95rem;line-height:1.7;color:rgba(43,37,53,.85);margin:0 0 1.1rem}
-        #journey .jr-fields{margin:0;display:grid;gap:.9rem;padding-top:1rem;border-top:1.5px dashed rgba(43,37,53,.2)}
-        #journey .jr-field dt{font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5B4A8F;margin:0 0 .3rem}
-        #journey .jr-field dd{margin:0;font-size:.92rem;line-height:1.65;color:rgba(43,37,53,.88)}
+        #journey .jr-summary{font-size:.95rem;line-height:1.7;color:rgb(var(--sn-ink-rgb) / .85);margin:0 0 1.1rem}
+        #journey .jr-fields{margin:0;display:grid;gap:.9rem;padding-top:1rem;border-top:1.5px dashed rgb(var(--sn-ink-rgb) / .2)}
+        #journey .jr-field dt{font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--sn-accent);margin:0 0 .3rem}
+        #journey .jr-field dd{margin:0;font-size:.92rem;line-height:1.65;color:rgb(var(--sn-ink-rgb) / .88)}
         /* placeholders: visibly "not written yet" */
-        #journey .jr-ph{font-style:italic;color:rgba(43,37,53,.55)!important;border:1.5px dashed rgba(43,37,53,.28);border-radius:3px;padding:.5rem .7rem;background:rgba(255,255,255,.35)}
-        #journey .jr-now{display:inline-block;margin-top:1rem;font:700 1.15rem var(--jr-hand);color:var(--jr-ink);border:1.5px dashed rgba(43,37,53,.45);border-radius:999px;padding:0 .8rem;transform:rotate(-2deg)}
+        #journey .jr-ph{font-style:italic;color:rgb(var(--sn-ink-rgb) / .72)!important;border:1.5px dashed rgb(var(--sn-ink-rgb) / .28);border-radius:3px;padding:.5rem .7rem;background:rgba(255,255,255,.35)}
+        #journey .jr-now{display:inline-block;margin-top:1rem;font:700 1.15rem var(--jr-hand);color:var(--jr-ink);border:1.5px dashed rgb(var(--sn-ink-rgb) / .45);border-radius:999px;padding:0 .8rem;transform:rotate(-2deg)}
         #journey .jr-end{display:flex;justify-content:center;padding-left:0;margin-top:-.6rem}
         #journey .jr-end svg{width:9.5rem;height:auto;opacity:.9;transform:rotate(-8deg)}
 
@@ -1674,14 +1737,14 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
         #journey .jr-prog-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
         #journey .jr-note{position:relative;padding:.7rem .85rem .75rem;border-radius:2px;color:var(--jr-ink);
           background-color:var(--jr-lav);
-          background-image:var(--jr-grain),linear-gradient(90deg,rgba(91,74,143,.16) 1px,transparent 1px),linear-gradient(rgba(91,74,143,.16) 1px,transparent 1px);
+          background-image:var(--jr-grain),linear-gradient(90deg,rgb(var(--sn-accent-rgb) / .16) 1px,transparent 1px),linear-gradient(rgb(var(--sn-accent-rgb) / .16) 1px,transparent 1px);
           background-size:160px 160px,14px 14px,14px 14px;
-          box-shadow:0 8px 14px -10px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+          box-shadow:0 8px 14px -10px rgb(var(--sn-shadow-rgb) / .8);transition:transform .3s cubic-bezier(.16,1,.3,1)}
         #journey .jr-prog-list li:nth-child(odd){transform:rotate(.5deg)}
         #journey .jr-prog-list li:nth-child(even){transform:rotate(-.5deg)}
         #journey .jr-prog-list li:hover{transform:rotate(0) translateY(-2px)}
-        #journey .jr-note h4{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.02em;color:#3b2d63;margin:0 0 .3rem}
-        #journey .jr-note p{font-size:.8rem;line-height:1.55;margin:0;color:rgba(43,37,53,.85)}
+        #journey .jr-note h4{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.02em;color:var(--sn-accent);margin:0 0 .3rem}
+        #journey .jr-note p{font-size:.8rem;line-height:1.55;margin:0;color:rgb(var(--sn-ink-rgb) / .85)}
         #journey .jr-note .jr-ph{padding:.35rem .55rem;font-size:.78rem}
         #journey .jr-note--inline{margin-top:1rem;max-width:20rem;margin-left:auto}
 
@@ -2227,90 +2290,69 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
           </div>
         </div>
 
-        <!-- Clean 2x2 Notebook Layout -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          <!-- 1. What I'm Building Right Now -->
+        <!-- Three current focus areas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- 1. C++ &amp; Python Practice -->
           <div class="surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <span class="px-3 py-1 rounded-full text-xs font-mono bg-royalViolet/70 text-onPrimary border border-lavender/30">
-                  What I'm Building
-                </span>
-                <span class="font-mono text-xs text-mute" data-editable="exp-1-time">In Progress</span>
-              </div>
-              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="exp-1-title">
-                Nexora Chat &amp; My 2027 Portfolio
-              </h3>
-              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="exp-1-desc">
-                I'm currently improving Nexora Chat's user profiles, community Hubs, and seasonal themes, while polishing this personal portfolio to share all my work in one place.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between text-xs font-mono text-mute">
-              <span data-editable="exp-1-tag">Focus: Clean UI &amp; JavaScript features</span>
-            </div>
-          </div>
-
-          <!-- 2. New Skills I'm Practicing -->
-          <div class="surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="px-3 py-1 rounded-full text-xs font-mono surface-primary text-sub border border-subtle">
                   Skills I'm Practicing
                 </span>
-                <span class="font-mono text-xs text-mute" data-editable="exp-2-time">Ongoing</span>
+                <span class="font-mono text-xs text-mute" data-editable="learn-1-time">Ongoing</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="exp-2-title">
-                Smooth Animations &amp; Responsive Layouts
+              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="learn-1-title">
+                C++ &amp; Python Practice
               </h3>
-              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="exp-2-desc">
-                I'm learning how to use GSAP and CSS transitions to make web pages feel smooth and lively without slowing down laptops or mobile phones.
+              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="learn-1-desc">
+                Exploring programming fundamentals, experimenting with code and developing my understanding of programming through practice.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between text-xs font-mono text-mute">
-              <span data-editable="exp-2-tag">Focus: GSAP, CSS Grid &amp; Accessibility</span>
+              <span data-editable="learn-1-tag">Focus: C++ fundamentals, Python and problem-solving</span>
             </div>
           </div>
 
-          <!-- 3. Recently Finished -->
+          <!-- 2. Moon Cycle Web -->
           <div class="surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <span class="px-3 py-1 rounded-full text-xs font-mono surface-primary text-sub border border-subtle">
-                  Recently Finished
+                  Existing Project
                 </span>
-                <span class="font-mono text-xs text-mute" data-editable="exp-3-time">Completed</span>
+                <span class="font-mono text-xs text-mute" data-editable="learn-2-time">Ongoing</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="exp-3-title">
-                Raasta, Kaam Setu &amp; WareTrack Concepts
+              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="learn-2-title">
+                Moon Cycle Web
               </h3>
-              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="exp-3-desc">
-                Designed and put together interactive prototypes for local problem-solving apps (Raasta and Kaam Setu) and an isometric warehouse view (WareTrack).
+              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="learn-2-desc">
+                Polishing the existing astronomy project, refining its interface and exploring additional moon-related features.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between text-xs font-mono text-mute">
-              <span data-editable="exp-3-tag">Focus: App planning &amp; layout design</span>
+              <span data-editable="learn-2-tag">Focus: UI refinement, astronomy and interactive features</span>
             </div>
           </div>
 
-          <!-- 4. Small Experiments -->
+          <!-- 3. Personal Portfolio -->
           <div class="surface-secondary rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-subtle">
             <div>
               <div class="flex items-center justify-between mb-5">
                 <span class="px-3 py-1 rounded-full text-xs font-mono surface-primary text-sub border border-subtle">
-                  Latest Experiment
+                  Personal Project
                 </span>
-                <span class="font-mono text-xs text-mute" data-editable="exp-4-time">Weekend Idea</span>
+                <span class="font-mono text-xs text-mute" data-editable="learn-3-time">Ongoing</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="exp-4-title">
-                Illustrated Shelves &amp; Isometric Grids
+              <h3 class="font-display font-bold text-2xl text-main mb-2.5" data-editable="learn-3-title">
+                Personal Portfolio
               </h3>
-              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="exp-4-desc">
-                Testing ways to make websites look more creative than standard boxes—like the wooden shelves in Virtual Supermarket and angled 3D-style grids in WareTrack.
+              <p class="text-sub text-sm sm:text-base leading-relaxed" data-editable="learn-3-desc">
+                Organising my personal journey, documenting achievements and improving the design and structure of my portfolio.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-subtle flex items-center justify-between text-xs font-mono text-mute">
-              <span data-editable="exp-4-tag">Focus: Creative web layouts</span>
+              <span data-editable="learn-3-tag">Focus: Personal storytelling, design and presentation</span>
             </div>
           </div>
 
@@ -2509,8 +2551,8 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
           era: 'Step 5 • January 2027',
           summary: 'Polishing my projects, improving my design skills, and sharing my portfolio.',
           details: 'Right now, I am focused on making my existing projects smoother and better looking, learning animation tools like GSAP, and putting together this 2027 portfolio to document everything I have created so far.',
-          milestones: ['Building this Violet Obsidian personal portfolio', 'Adding new features and polish to Nexora Chat', 'Practicing smooth page transitions and responsive layouts'],
-          relatedProject: 'nexora-chat'
+          milestones: ['Building this Violet Obsidian personal portfolio', 'Practicing smooth page transitions and responsive layouts'],
+          relatedProject: null
         },
         {
           id: 'ch-06',
