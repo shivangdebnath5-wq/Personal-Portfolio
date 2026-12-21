@@ -1397,8 +1397,11 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
       <a href="#goals" class="mobile-nav-link font-serif text-3xl text-main flex items-center justify-between py-1">
         <span>My Goals</span><span class="font-mono text-xs text-mute">08</span>
       </a>
+      <a href="#achievements" class="mobile-nav-link font-serif text-3xl text-main flex items-center justify-between py-1">
+        <span>My Achievements</span><span class="font-mono text-xs text-mute">09</span>
+      </a>
       <a href="#learning" class="mobile-nav-link font-serif text-3xl text-main flex items-center justify-between py-1">
-        <span>What I'm Learning</span><span class="font-mono text-xs text-mute">09</span>
+        <span>What I'm Learning</span><span class="font-mono text-xs text-mute">10</span>
       </a>
     </div>
 
@@ -2417,7 +2420,215 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
     <div class="editorial-divider"></div>
 
     <!-- ==========================================================================
-         SECTION 8: WHAT I'M LEARNING — STUDENT LEARNING NOTEBOOK
+         SECTION 8: KEY ACHIEVEMENTS CORNER — certificate cards
+         HOW TO EDIT (plain HTML, no JavaScript needed):
+         · Each certificate is one <li class="ac">. Replace the [bracketed] text, then
+           delete  class="ac-ph"  from that line so it stops looking like a placeholder.
+         · Image: put your file in an "images" folder, delete the <div class="ac-empty">
+           block, and add <img src="images/your-file.jpg" alt="Certificate title">.
+           Clicking a real image opens it enlarged (Esc or click outside to close).
+         · Date is optional: delete the whole <p class="ac-date"> line to remove it.
+         · Need more or fewer cards? Copy or delete a whole <li>.
+         Colours come from the active theme, nothing to change per theme.
+         ========================================================================== -->
+    <section id="achievements" class="py-24 sm:py-32 px-4 sm:px-8 relative">
+      <style id="achievements-css">
+        #achievements{--ac-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .14 0 0 0 0 .21 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--ac-hand:'Caveat','Segoe Script','Bradley Hand',cursive}
+        #achievements .ac-grid{list-style:none;margin:0;padding:.6rem 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:2.2rem 1.6rem}
+        @media(min-width:640px){#achievements .ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(min-width:1024px){#achievements .ac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        #achievements .ac{position:relative;display:flex;flex-direction:column;padding:1.5rem 1.2rem 1.3rem;border-radius:3px;color:var(--sn-ink);
+          background-color:var(--sn-paper);background-image:var(--ac-grain);
+          box-shadow:0 1px 0 rgb(255 255 255 / .35) inset,0 14px 24px -16px rgb(var(--sn-shadow-rgb) / .85);
+          transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+        #achievements .ac:nth-child(even){background-color:var(--sn-c)}
+        #achievements .ac:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 0 rgb(255 255 255 / .35) inset,0 22px 30px -16px rgb(var(--sn-shadow-rgb) / .9)}
+        #achievements .ac::before{content:"";position:absolute;top:-10px;left:calc(50% - 32px);width:64px;height:20px;transform:rotate(-3deg);background:rgb(var(--sn-tape-rgb) / .78);box-shadow:0 1px 3px rgb(var(--sn-shadow-rgb) / .3)}
+        #achievements .ac:nth-child(even)::before{background:rgb(var(--sn-tape2-rgb) / .78);transform:rotate(2.5deg)}
+        #achievements .ac-no{font:700 1.2rem var(--ac-hand);color:var(--sn-accent);margin-bottom:.6rem}
+        #achievements .ac-frame{margin:0 0 1rem;aspect-ratio:4/3;border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+          background:rgb(var(--sn-ink-rgb) / .05);border:1.5px dashed rgb(var(--sn-ink-rgb) / .3)}
+        #achievements .ac-frame img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;background:var(--sn-c)}
+        #achievements .ac-frame:has(img){border-style:solid;border-color:rgb(var(--sn-ink-rgb) / .22)}
+        #achievements .ac-frame img:focus-visible{outline:2px solid var(--sn-accent);outline-offset:-3px}
+        #achievements .ac-empty{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem;text-align:center;color:rgb(var(--sn-ink-rgb) / .62)}
+        #achievements .ac-empty svg{width:3.4rem;height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        #achievements .ac-empty span{font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.04em}
+        #achievements .ac-title{font:700 1.7rem/1.1 var(--ac-hand);letter-spacing:0;margin:0 0 .25rem;color:var(--sn-ink)}
+        #achievements .ac-org{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--sn-accent);margin:0 0 .6rem}
+        #achievements .ac-desc{font-size:.9rem;line-height:1.6;margin:0;color:rgb(var(--sn-ink-rgb) / .9)}
+        #achievements .ac-date{font:500 .75rem 'JetBrains Mono',monospace;margin:.8rem 0 0;color:rgb(var(--sn-ink-rgb) / .72)}
+        /* placeholders look unfinished until you remove the ac-ph class */
+        #achievements .ac-ph{font-style:italic;font-weight:500}
+        #achievements .ac-ph.ac-title,#achievements .ac-ph.ac-org{opacity:.7}
+        #achievements .ac-ph.ac-desc,#achievements .ac-ph.ac-date{opacity:.72}
+        /* enlarge preview */
+        #ac-lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,64rem);max-height:92vh;overflow:visible;cursor:zoom-out!important}
+        #ac-lightbox::backdrop{background:rgb(8 8 13 / .82)}
+        #ac-lightbox figure{margin:0;display:flex;flex-direction:column;gap:.6rem;align-items:center}
+        #ac-lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:3px;background:var(--sn-c,#fff);box-shadow:0 20px 50px rgb(0 0 0 / .6)}
+        #ac-lightbox figcaption{font:500 .8rem 'JetBrains Mono',monospace;color:#fff}
+        #ac-lightbox .ac-close{position:absolute;top:-2.4rem;right:0;background:none;border:0;color:#fff;font:600 .8rem 'JetBrains Mono',monospace;cursor:pointer}
+        @media(prefers-reduced-motion:reduce){#achievements .ac{transition:none}}
+      </style>
+
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+          <div>
+            <p class="font-mono text-xs accent-lavender-text mb-2">08 • Key Achievements</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-main tracking-tight">
+              Achievements Corner.
+            </h2>
+          </div>
+          <p class="text-sub text-sm sm:text-base max-w-lg" data-editable="achievements-intro">
+            A small collection of my certificates and achievements.
+          </p>
+        </div>
+
+        <ul class="ac-grid">
+
+          <!-- CERTIFICATE 01 -->
+          <li class="ac" style="--r:-.5deg">
+            <span class="ac-no">Certificate 01</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-01.jpg" alt="Certificate 01"> -->
+              <div class="ac-empty" aria-label="Certificate 01 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-1-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-1-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-1-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-1-date">[Year / date]</p>
+          </li>
+
+          <!-- CERTIFICATE 02 -->
+          <li class="ac" style="--r:.4deg">
+            <span class="ac-no">Certificate 02</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-02.jpg" alt="Certificate 02"> -->
+              <div class="ac-empty" aria-label="Certificate 02 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-2-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-2-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-2-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-2-date">[Year / date]</p>
+          </li>
+
+          <!-- CERTIFICATE 03 -->
+          <li class="ac" style="--r:-.3deg">
+            <span class="ac-no">Certificate 03</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-03.jpg" alt="Certificate 03"> -->
+              <div class="ac-empty" aria-label="Certificate 03 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-3-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-3-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-3-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-3-date">[Year / date]</p>
+          </li>
+
+          <!-- CERTIFICATE 04 -->
+          <li class="ac" style="--r:.5deg">
+            <span class="ac-no">Certificate 04</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-04.jpg" alt="Certificate 04"> -->
+              <div class="ac-empty" aria-label="Certificate 04 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-4-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-4-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-4-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-4-date">[Year / date]</p>
+          </li>
+
+          <!-- CERTIFICATE 05 -->
+          <li class="ac" style="--r:-.4deg">
+            <span class="ac-no">Certificate 05</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-05.jpg" alt="Certificate 05"> -->
+              <div class="ac-empty" aria-label="Certificate 05 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-5-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-5-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-5-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-5-date">[Year / date]</p>
+          </li>
+
+          <!-- CERTIFICATE 06 -->
+          <li class="ac" style="--r:.3deg">
+            <span class="ac-no">Certificate 06</span>
+            <figure class="ac-frame">
+              <!-- ADD YOUR IMAGE: delete the whole <div class="ac-empty"> below and put in:
+                   <img src="images/certificate-06.jpg" alt="Certificate 06"> -->
+              <div class="ac-empty" aria-label="Certificate 06 image placeholder">
+                <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="3"/><path d="M14 16H50M14 24H40M14 32H30"/><circle cx="48" cy="32" r="5"/><path d="M45 36L44 44L48 41L52 44L51 36"/></svg>
+                <span>Certificate image goes here</span>
+              </div>
+            </figure>
+            <h3 class="ac-title ac-ph" data-editable="ach-6-title">[Certificate title]</h3>
+            <p class="ac-org ac-ph" data-editable="ach-6-org">[Issuing organisation]</p>
+            <p class="ac-desc ac-ph" data-editable="ach-6-desc">[Write a short description of this achievement.]</p>
+            <!-- optional: delete the next line if you don't want a date -->
+            <p class="ac-date ac-ph" data-editable="ach-6-date">[Year / date]</p>
+          </li>
+
+        </ul>
+      </div>
+
+      <dialog id="ac-lightbox" aria-label="Certificate preview">
+        <button type="button" class="ac-close">Close ✕</button>
+        <figure><img alt=""><figcaption></figcaption></figure>
+      </dialog>
+      <script>
+        (function(){
+          var dlg=document.getElementById('ac-lightbox');
+          if(!dlg||typeof dlg.showModal!=='function')return;
+          var big=dlg.querySelector('img'),cap=dlg.querySelector('figcaption');
+          function open(im){big.src=im.currentSrc||im.src;big.alt=im.alt||'';cap.textContent=im.alt||'';dlg.showModal();}
+          /* make any real certificate image keyboard-friendly (also picks up images you add later) */
+          function prep(){document.querySelectorAll('#achievements .ac-frame img').forEach(function(im){
+            if(im.dataset.acReady)return;im.dataset.acReady='1';im.tabIndex=0;im.setAttribute('role','button');
+            im.setAttribute('aria-label','Enlarge '+(im.alt||'certificate'));});}
+          prep();
+          document.addEventListener('click',function(e){
+            var im=e.target.closest('#achievements .ac-frame img');
+            if(im){prep();open(im);return;}
+            if(e.target===dlg||e.target.closest('#ac-lightbox')){dlg.close();}
+          });
+          document.addEventListener('keydown',function(e){
+            if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#achievements .ac-frame img')){e.preventDefault();open(e.target);}
+          });
+        })();
+      </script>
+    </section>
+
+    <div class="editorial-divider"></div>
+
+    <!-- ==========================================================================
+         SECTION 9: WHAT I'M LEARNING — STUDENT LEARNING NOTEBOOK
          ========================================================================== -->
     <section id="learning" class="py-24 sm:py-32 px-4 sm:px-8 relative">
       <div class="chrome-deco cd-blue" style="right:4%;top:6%;--cw:80;--dur:13s;--sdur:95s;--dir:reverse;--delay:1.8s" aria-hidden="true"></div>
@@ -2425,7 +2636,7 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
         
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
-            <p class="font-mono text-xs accent-lavender-text mb-2">08 • What I'm Learning</p>
+            <p class="font-mono text-xs accent-lavender-text mb-2">09 • What I'm Learning</p>
             <h2 class="font-display font-bold text-3xl sm:text-5xl text-main tracking-tight">
               Current Projects &amp; Practice.
             </h2>
@@ -4135,6 +4346,7 @@ body.calm .polaroid,body.calm .hero-page *,body.calm [class]{scroll-behavior:aut
             { label: 'Go to My Favourite Reads', action: () => { location.hash = '#reads'; } },
             { label: 'Go to My SWOT', action: () => { location.hash = '#swot'; } },
             { label: 'Go to My Goals & Aspirations', action: () => { location.hash = '#goals'; } },
+            { label: 'Go to Key Achievements', action: () => { location.hash = '#achievements'; } },
             { label: "Go to What I'm Learning", action: () => { location.hash = '#learning'; } },
             { label: 'Switch Theme (Dark / Light)', action: toggleTheme },
             { label: 'Toggle Edit Text Mode (Shortcut: E)', action: toggleEditMode },
